@@ -1,0 +1,3199 @@
+{
+  "responses": {
+    "getPublicConfig": {
+      "model": "PublicConfig"
+    },
+    "getAuthSession": {
+      "model": "SessionResult"
+    },
+    "postDeviceClaim": {
+      "object": {
+        "request_id": {
+          "shape": "string"
+        }
+      }
+    },
+    "getDeviceInteractionById": {
+      "model": "ConsentInteraction"
+    },
+    "postDeviceInteractionById": {
+      "object": {
+        "status": {
+          "shape": "string"
+        }
+      }
+    },
+    "postAuthCode": {
+      "model": "ChallengeResult"
+    },
+    "postAuthRegister": {
+      "model": "LoginResult"
+    },
+    "postAuthLogin": {
+      "model": "LoginResult"
+    },
+    "postAuthLink": {
+      "model": "MutationResult"
+    },
+    "postAuthLinkInspect": {
+      "object": {
+        "purpose": {
+          "shape": "string"
+        },
+        "email": {
+          "shape": "string"
+        },
+        "expires_at": {
+          "shape": "string"
+        },
+        "request_id": {
+          "shape": "string"
+        }
+      }
+    },
+    "postAuthLinkComplete": {
+      "model": "LinkCompletionResult"
+    },
+    "postAuthPasswordComplete": {
+      "model": "LoginResult"
+    },
+    "postAuthCodeLogin": {
+      "model": "LoginResult"
+    },
+    "postAuthMfa": {
+      "model": "LoginResult"
+    },
+    "postAuthReset": {
+      "model": "MutationResult"
+    },
+    "postAuthPasskeyBegin": {
+      "model": "PasskeyChallenge"
+    },
+    "postAuthPasskeyFinish": {
+      "model": "LoginResult"
+    },
+    "postAuthLogout": {
+      "model": "LogoutResult"
+    },
+    "postAuthReauth": {
+      "model": "ReauthenticationResult"
+    },
+    "postAuthReauthCode": {
+      "model": "ContactChallengeResult"
+    },
+    "getAccountPersonalTokens": {
+      "model": "Page<PersonalToken>"
+    },
+    "postAccountPersonalTokens": {
+      "object": {
+        "token": {
+          "shape": "string"
+        },
+        "credential": {
+          "shape": {
+            "model": "PersonalToken"
+          }
+        }
+      }
+    },
+    "postAccountPersonalTokensByIdRotate": {
+      "object": {
+        "token": {
+          "shape": "string"
+        },
+        "credential": {
+          "shape": {
+            "model": "PersonalToken"
+          }
+        }
+      }
+    },
+    "deleteAccountPersonalTokensById": {
+      "model": "MutationResult"
+    },
+    "patchAccountProfile": {
+      "object": {
+        "user": {
+          "shape": {
+            "model": "AccountUser"
+          }
+        },
+        "login_required": {
+          "shape": "boolean"
+        }
+      }
+    },
+    "postAccountAvatar": {
+      "object": {
+        "avatar_url": {
+          "shape": "string"
+        },
+        "updated_at": {
+          "shape": "string"
+        }
+      }
+    },
+    "deleteAccountAvatar": {
+      "model": "MutationResult"
+    },
+    "postAccountPassword": {
+      "model": "MutationResult"
+    },
+    "postAccountRecoveryCodes": {
+      "object": {
+        "recovery_codes": {
+          "shape": {
+            "array": "string"
+          }
+        }
+      }
+    },
+    "getAccountDeletionRequest": {
+      "object": {
+        "request": {
+          "shape": {
+            "anyOf": [
+              "null",
+              {
+                "model": "AccountDeletionRequest"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "postAccountDeletionRequest": {
+      "object": {
+        "request": {
+          "shape": {
+            "model": "AccountDeletionRequest"
+          }
+        }
+      }
+    },
+    "postAccountDeletionRequestByIdWithdraw": {
+      "model": "MutationResult"
+    },
+    "getAccountSessions": {
+      "model": "Page<AccountSession>"
+    },
+    "deleteAccountSessionsById": {
+      "object": {
+        "ok": {
+          "optional": true,
+          "shape": "boolean"
+        },
+        "logout_url": {
+          "optional": true,
+          "shape": "string"
+        },
+        "current_session_ended": {
+          "shape": "boolean"
+        }
+      }
+    },
+    "postAccountLogoutAll": {
+      "model": "LogoutResult"
+    },
+    "postAccountContactCode": {
+      "model": "ChallengeResult"
+    },
+    "postAccountContact": {
+      "model": "MutationResult"
+    },
+    "postAccountTotpBegin": {
+      "object": {
+        "secret": {
+          "shape": "string"
+        },
+        "uri": {
+          "shape": "string"
+        }
+      }
+    },
+    "postAccountTotpConfirm": {
+      "object": {
+        "recovery_codes": {
+          "shape": {
+            "array": "string"
+          }
+        },
+        "csrf_token": {
+          "shape": "string"
+        },
+        "user": {
+          "shape": {
+            "model": "AccountUser"
+          }
+        }
+      }
+    },
+    "postAccountTotpDisable": {
+      "model": "MutationResult"
+    },
+    "getAccountPasskeys": {
+      "object": {
+        "passkeys": {
+          "shape": {
+            "array": {
+              "model": "Passkey"
+            }
+          }
+        }
+      }
+    },
+    "postAccountPasskeysBegin": {
+      "model": "PasskeyChallenge"
+    },
+    "postAccountPasskeysFinish": {
+      "model": "MutationResult"
+    },
+    "deleteAccountPasskeysById": {
+      "model": "MutationResult"
+    },
+    "getAccountIdentities": {
+      "model": "Page<PlatformIdentity>"
+    },
+    "deleteAccountIdentitiesById": {
+      "model": "MutationResult"
+    },
+    "getAccountApps": {
+      "model": "Page<AccountApplication>"
+    },
+    "deleteAccountAppsById": {
+      "model": "MutationResult"
+    },
+    "getOidcInteractionById": {
+      "model": "ConsentInteraction"
+    },
+    "postOidcInteractionById": {
+      "object": {
+        "redirect_uri": {
+          "shape": "string"
+        }
+      }
+    },
+    "getAdminAuthSession": {
+      "model": "SessionResult"
+    },
+    "postAdminAuthElevate": {
+      "model": "LoginResult"
+    },
+    "postAdminAuthTotp": {
+      "model": "LoginResult"
+    },
+    "postAdminAuthPasskeyBegin": {
+      "model": "PasskeyChallenge"
+    },
+    "postAdminAuthPasskeyFinish": {
+      "model": "LoginResult"
+    },
+    "postAdminAuthLogout": {
+      "model": "LogoutResult"
+    },
+    "postAdminAuthReauth": {
+      "model": "ReauthenticationResult"
+    },
+    "postAdminAuthReauthCode": {
+      "model": "ContactChallengeResult"
+    },
+    "getAdminManagementCredentials": {
+      "model": "Page<ManagementCredential>"
+    },
+    "postAdminManagementCredentials": {
+      "object": {
+        "credential": {
+          "shape": {
+            "model": "ManagementCredential"
+          }
+        },
+        "client_secret": {
+          "shape": "string"
+        }
+      }
+    },
+    "postAdminManagementCredentialsByIdRotate": {
+      "object": {
+        "credential": {
+          "shape": {
+            "model": "ManagementCredential"
+          }
+        },
+        "client_secret": {
+          "shape": "string"
+        }
+      }
+    },
+    "deleteAdminManagementCredentialsById": {
+      "model": "MutationResult"
+    },
+    "getAdminStats": {
+      "model": "AdminStatistics"
+    },
+    "getAdminMiniPrograms": {
+      "model": "MiniProgramConnectionPage"
+    },
+    "postAdminMiniPrograms": {
+      "model": "MiniProgramConnection"
+    },
+    "postAdminMiniProgramsByIdAuthorize": {
+      "object": {
+        "authorization_url": {
+          "shape": "string"
+        },
+        "expires_at": {
+          "shape": "string"
+        }
+      }
+    },
+    "postAdminMiniProgramsByIdActivate": {
+      "model": "MutationResult"
+    },
+    "postAdminMiniProgramsByIdDisconnect": {
+      "model": "MutationResult"
+    },
+    "deleteAdminMiniProgramsById": {
+      "model": "MutationResult"
+    },
+    "getAdminSigningKeys": {
+      "object": {
+        "active_kid": {
+          "shape": "string"
+        },
+        "keys": {
+          "shape": {
+            "array": {
+              "object": {
+                "kid": {
+                  "shape": "string"
+                },
+                "active": {
+                  "shape": "boolean"
+                },
+                "algorithm": {
+                  "shape": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "postAdminSigningKeysReload": {
+      "object": {
+        "active_kid": {
+          "shape": "string"
+        },
+        "keys": {
+          "shape": {
+            "array": {
+              "object": {
+                "kid": {
+                  "shape": "string"
+                },
+                "active": {
+                  "shape": "boolean"
+                },
+                "algorithm": {
+                  "shape": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "postAdminInvitations": {
+      "model": "QueuedResult"
+    },
+    "getAdminInvitations": {
+      "model": "Page<AdminInvitation>"
+    },
+    "deleteAdminInvitationsById": {
+      "model": "MutationResult"
+    },
+    "postAdminUsersByUidPasswordLink": {
+      "model": "QueuedResult"
+    },
+    "getAdminPlatforms": {
+      "model": "ConnectorCatalogue"
+    },
+    "postAdminPlatforms": {
+      "model": "Connector"
+    },
+    "patchAdminPlatformsById": {
+      "model": "Connector"
+    },
+    "deleteAdminPlatformsById": {
+      "model": "MutationResult"
+    },
+    "getAdminConnectors": {
+      "model": "ConnectorCatalogue"
+    },
+    "postAdminConnectors": {
+      "model": "Connector"
+    },
+    "patchAdminConnectorsById": {
+      "model": "Connector"
+    },
+    "deleteAdminConnectorsById": {
+      "model": "MutationResult"
+    },
+    "postAdminConnectorsByIdTest": {
+      "model": "QueuedResult"
+    },
+    "getAdminDeliveries": {
+      "model": "Page<Delivery>"
+    },
+    "postAdminDeliveriesByIdRetry": {
+      "model": "QueuedResult"
+    },
+    "postAdminNotificationsTest": {
+      "model": "QueuedResult"
+    },
+    "postAdminNotificationsSmsTest": {
+      "model": "QueuedResult"
+    },
+    "getAdminSettings": {
+      "model": "InstanceSettings"
+    },
+    "getAdminDynamicClients": {
+      "model": "Page<DynamicApplication>"
+    },
+    "patchAdminDynamicClientsById": {
+      "model": "MutationResult"
+    },
+    "deleteAdminDynamicClientsById": {
+      "model": "MutationResult"
+    },
+    "patchAdminSettings": {
+      "model": "InstanceSettings"
+    },
+    "postAdminSecurityUnlock": {
+      "model": "MutationResult"
+    },
+    "getAdminUsersByUidLockout": {
+      "array": {
+        "object": {
+          "identifier": {
+            "shape": "string"
+          },
+          "locked": {
+            "shape": "boolean"
+          },
+          "remaining_seconds": {
+            "shape": "number"
+          }
+        }
+      }
+    },
+    "getAdminUsers": {
+      "model": "Page<AdminUser>"
+    },
+    "getAdminDeletionRequests": {
+      "model": "Page<AccountDeletionRequest & { display_name: string; user_exists: boolean; }>"
+    },
+    "postAdminUsersByUidDeletionRequestsByIdReview": {
+      "model": "MutationResult"
+    },
+    "postAdminUsers": {
+      "object": {
+        "user": {
+          "shape": {
+            "model": "AdminUser"
+          }
+        },
+        "initial_password": {
+          "shape": "string"
+        }
+      }
+    },
+    "getAdminUsersByUid": {
+      "model": "AdminUserDetail"
+    },
+    "getAdminUsersByUidSessions": {
+      "model": "Page<AdminSession>"
+    },
+    "getAdminUsersByUidApps": {
+      "model": "Page<AccountApplication>"
+    },
+    "getAdminUsersByUidIdentities": {
+      "model": "Page<PlatformIdentity>"
+    },
+    "postAdminUsersByUidAvatar": {
+      "object": {
+        "avatar_url": {
+          "shape": "string"
+        },
+        "updated_at": {
+          "shape": "string"
+        }
+      }
+    },
+    "deleteAdminUsersByUidAvatar": {
+      "object": {
+        "ok": {
+          "shape": "boolean"
+        },
+        "updated_at": {
+          "shape": "string"
+        }
+      }
+    },
+    "getAdminUsersByUidAudit": {
+      "model": "Page<AuditRecord>"
+    },
+    "getAdminUsersByUidImpersonations": {
+      "model": "Page<ImpersonationTicket>"
+    },
+    "postAdminUsersByUidImpersonations": {
+      "object": {
+        "impersonation": {
+          "shape": {
+            "model": "ImpersonationTicket"
+          }
+        },
+        "subject_token": {
+          "shape": "string"
+        },
+        "subject_token_type": {
+          "shape": "string"
+        },
+        "expires_in": {
+          "shape": "number"
+        }
+      }
+    },
+    "deleteAdminUsersByUidImpersonationsById": {
+      "object": {
+        "revoked": {
+          "shape": "boolean"
+        }
+      }
+    },
+    "deleteAdminUsersByUid": {
+      "model": "MutationResult"
+    },
+    "postAdminUsersByUidTemporaryPassword": {
+      "object": {
+        "expires_at": {
+          "shape": {
+            "anyOf": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      }
+    },
+    "deleteAdminUsersByUidTemporaryPassword": {
+      "object": {
+        "expires_at": {
+          "shape": {
+            "anyOf": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      }
+    },
+    "postAdminUsersByUidTotpPause": {
+      "object": {
+        "expires_at": {
+          "shape": {
+            "anyOf": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      }
+    },
+    "deleteAdminUsersByUidTotpPause": {
+      "object": {
+        "expires_at": {
+          "shape": {
+            "anyOf": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      }
+    },
+    "postAdminUsersByUidPassword": {
+      "object": {
+        "initial_password": {
+          "shape": "string"
+        }
+      }
+    },
+    "postAdminUsersByUidLogoutAll": {
+      "model": "MutationResult"
+    },
+    "deleteAdminUsersByUidIdentitiesById": {
+      "model": "MutationResult"
+    },
+    "deleteAdminUsersByUidSessionsById": {
+      "model": "MutationResult"
+    },
+    "deleteAdminUsersByUidAppsById": {
+      "model": "MutationResult"
+    },
+    "deleteAdminUsersByUidFactorsByKind": {
+      "model": "MutationResult"
+    },
+    "deleteAdminUsersByUidFactorsByKindById": {
+      "model": "MutationResult"
+    },
+    "patchAdminUsersByUid": {
+      "model": "AdminUser"
+    },
+    "getAdminClients": {
+      "model": "Page<ApplicationSummary>"
+    },
+    "getAdminClientsByIdMiniPrograms": {
+      "model": "MiniProgramConnectionPage"
+    },
+    "postAdminClientsByIdMiniProgramsDirect": {
+      "model": "MiniProgramConnection"
+    },
+    "getAdminClientsById": {
+      "model": "Application"
+    },
+    "getAdminClientsByIdLogoutDeliveries": {
+      "model": "Page<ApplicationLogoutDelivery>"
+    },
+    "postAdminClients": {
+      "object": {
+        "revision": {
+          "shape": "number"
+        },
+        "messaging": {
+          "shape": {
+            "model": "ApplicationMessaging"
+          }
+        },
+        "client_id": {
+          "shape": "string"
+        },
+        "name": {
+          "shape": "string"
+        },
+        "name_i18n": {
+          "shape": {
+            "anyOf": [
+              "null",
+              {
+                "record": "string"
+              }
+            ]
+          }
+        },
+        "application_type": {
+          "shape": {
+            "anyOf": [
+              {
+                "const": "traditional_web"
+              },
+              {
+                "const": "spa"
+              },
+              {
+                "const": "native"
+              },
+              {
+                "const": "wechat_mini"
+              },
+              {
+                "const": "alipay_mini"
+              }
+            ]
+          }
+        },
+        "kind": {
+          "shape": {
+            "anyOf": [
+              {
+                "const": "public"
+              },
+              {
+                "const": "confidential"
+              }
+            ]
+          }
+        },
+        "redirect_uris": {
+          "shape": {
+            "array": "string"
+          }
+        },
+        "post_logout_redirect_uris": {
+          "shape": {
+            "array": "string"
+          }
+        },
+        "allowed_scopes": {
+          "shape": {
+            "array": "string"
+          }
+        },
+        "disabled": {
+          "shape": "boolean"
+        },
+        "created_at": {
+          "shape": "string"
+        },
+        "description": {
+          "shape": "string"
+        },
+        "description_i18n": {
+          "shape": {
+            "anyOf": [
+              "null",
+              {
+                "record": "string"
+              }
+            ]
+          }
+        },
+        "branding": {
+          "shape": {
+            "model": "ApplicationBranding"
+          }
+        },
+        "dynamic": {
+          "shape": "boolean"
+        },
+        "allow_device_authorization": {
+          "shape": "boolean"
+        },
+        "allow_impersonation": {
+          "shape": "boolean"
+        },
+        "frontchannel_logout_uri": {
+          "shape": "string"
+        },
+        "frontchannel_logout_session_required": {
+          "shape": "boolean"
+        },
+        "backchannel_logout_uri": {
+          "shape": "string"
+        },
+        "backchannel_logout_session_required": {
+          "shape": "boolean"
+        },
+        "access_token_seconds": {
+          "shape": "number"
+        },
+        "id_token_seconds": {
+          "shape": "number"
+        },
+        "refresh_token_days": {
+          "shape": "number"
+        },
+        "max_session_age_seconds": {
+          "shape": "number"
+        },
+        "allow_without_pkce": {
+          "shape": "boolean"
+        },
+        "require_mfa": {
+          "shape": "boolean"
+        },
+        "client_secret": {
+          "optional": true,
+          "shape": "string"
+        }
+      }
+    },
+    "patchAdminClientsById": {
+      "model": "Application"
+    },
+    "postAdminClientsByIdRotateSecret": {
+      "object": {
+        "client_secret": {
+          "shape": "string"
+        }
+      }
+    },
+    "deleteAdminClientsById": {
+      "model": "MutationResult"
+    },
+    "getAdminAudit": {
+      "model": "Page<AuditRecord>"
+    },
+    "getAdminAuditEvents": {
+      "object": {
+        "groups": {
+          "shape": {
+            "array": {
+              "model": "AuditEventGroup"
+            }
+          }
+        }
+      }
+    },
+    "getAdminAuditExport": "blob",
+    "getAdminAuditById": {
+      "model": "AuditRecord"
+    }
+  },
+  "models": {
+    "AccountApplication": {
+      "object": {
+        "client_id": {
+          "shape": "string"
+        },
+        "name": {
+          "shape": "string"
+        },
+        "name_i18n": {
+          "shape": {
+            "anyOf": [
+              "null",
+              {
+                "record": "string"
+              }
+            ]
+          }
+        },
+        "scopes": {
+          "shape": {
+            "array": "string"
+          }
+        },
+        "created_at": {
+          "shape": "string"
+        },
+        "protocol": {
+          "shape": "string"
+        }
+      }
+    },
+    "AccountDeletionRequest": {
+      "object": {
+        "id": {
+          "shape": "string"
+        },
+        "user_uid": {
+          "shape": "string"
+        },
+        "status": {
+          "shape": {
+            "anyOf": [
+              {
+                "const": "pending"
+              },
+              {
+                "const": "approved"
+              },
+              {
+                "const": "rejected"
+              },
+              {
+                "const": "withdrawn"
+              }
+            ]
+          }
+        },
+        "rejection_reason": {
+          "shape": "string"
+        },
+        "reviewer_uid": {
+          "shape": "string"
+        },
+        "created_at": {
+          "shape": "string"
+        },
+        "reviewed_at": {
+          "shape": {
+            "anyOf": [
+              "null",
+              "string"
+            ]
+          }
+        },
+        "withdrawn_at": {
+          "shape": {
+            "anyOf": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      }
+    },
+    "AccountSession": {
+      "object": {
+        "created_at": {
+          "shape": "string"
+        },
+        "ip": {
+          "shape": "string"
+        },
+        "user_agent": {
+          "shape": "string"
+        },
+        "location": {
+          "shape": {
+            "anyOf": [
+              "null",
+              {
+                "model": "SessionLocation"
+              }
+            ]
+          }
+        },
+        "current": {
+          "shape": "boolean"
+        },
+        "id": {
+          "shape": "string"
+        },
+        "audience": {
+          "shape": "string"
+        },
+        "method": {
+          "shape": "string"
+        },
+        "mfa": {
+          "shape": "boolean"
+        },
+        "expires_at": {
+          "shape": "string"
+        }
+      }
+    },
+    "AccountUser": {
+      "object": {
+        "username": {
+          "shape": {
+            "anyOf": [
+              "null",
+              "string"
+            ]
+          }
+        },
+        "profile": {
+          "shape": {
+            "record": "any"
+          }
+        },
+        "uid": {
+          "shape": "string"
+        },
+        "email": {
+          "shape": {
+            "anyOf": [
+              "null",
+              "string"
+            ]
+          }
+        },
+        "phone": {
+          "shape": {
+            "anyOf": [
+              "null",
+              "string"
+            ]
+          }
+        },
+        "avatar_url": {
+          "shape": "string"
+        },
+        "display_name": {
+          "shape": "string"
+        },
+        "disabled": {
+          "shape": "boolean"
+        },
+        "admin": {
+          "shape": "boolean"
+        },
+        "totp_enabled": {
+          "shape": "boolean"
+        },
+        "has_password": {
+          "shape": "boolean"
+        },
+        "created_at": {
+          "shape": "string"
+        },
+        "updated_at": {
+          "optional": true,
+          "shape": "string"
+        }
+      }
+    },
+    "AdminInvitation": {
+      "object": {
+        "id": {
+          "shape": "string"
+        },
+        "email": {
+          "shape": "string"
+        },
+        "display_name": {
+          "shape": "string"
+        },
+        "issued_by": {
+          "shape": "string"
+        },
+        "created_at": {
+          "shape": "string"
+        },
+        "expires_at": {
+          "shape": "string"
+        }
+      }
+    },
+    "AdminSession": {
+      "object": {
+        "auth_time": {
+          "shape": "string"
+        },
+        "id": {
+          "shape": "string"
+        },
+        "audience": {
+          "shape": "string"
+        },
+        "method": {
+          "shape": "string"
+        },
+        "mfa": {
+          "shape": "boolean"
+        },
+        "expires_at": {
+          "shape": "string"
+        },
+        "created_at": {
+          "shape": "string"
+        },
+        "ip": {
+          "shape": "string"
+        },
+        "user_agent": {
+          "shape": "string"
+        },
+        "location": {
+          "shape": {
+            "anyOf": [
+              "null",
+              {
+                "model": "SessionLocation"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "AdminStatistics": {
+      "object": {
+        "users": {
+          "shape": "number"
+        },
+        "clients": {
+          "shape": "number"
+        },
+        "sessions": {
+          "shape": "number"
+        },
+        "overview": {
+          "shape": {
+            "object": {
+              "date": {
+                "shape": "string"
+              },
+              "min_date": {
+                "shape": "string"
+              },
+              "max_date": {
+                "shape": "string"
+              },
+              "new_day": {
+                "shape": {
+                  "model": "UserMetric"
+                }
+              },
+              "new_week": {
+                "shape": {
+                  "model": "UserMetric"
+                }
+              },
+              "dau": {
+                "shape": {
+                  "model": "UserMetric"
+                }
+              },
+              "wau": {
+                "shape": {
+                  "model": "UserMetric"
+                }
+              },
+              "mau": {
+                "shape": {
+                  "model": "UserMetric"
+                }
+              },
+              "curve": {
+                "shape": {
+                  "array": {
+                    "object": {
+                      "date": {
+                        "shape": "string"
+                      },
+                      "count": {
+                        "shape": "number"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "AdminUser": {
+      "object": {
+        "last_sign_in_at": {
+          "shape": {
+            "anyOf": [
+              "null",
+              "string"
+            ]
+          }
+        },
+        "updated_at": {
+          "shape": "string"
+        },
+        "must_change_password": {
+          "shape": "boolean"
+        },
+        "registration_client_id": {
+          "shape": "string"
+        },
+        "username": {
+          "shape": {
+            "anyOf": [
+              "null",
+              "string"
+            ]
+          }
+        },
+        "profile": {
+          "shape": {
+            "record": "any"
+          }
+        },
+        "uid": {
+          "shape": "string"
+        },
+        "email": {
+          "shape": {
+            "anyOf": [
+              "null",
+              "string"
+            ]
+          }
+        },
+        "phone": {
+          "shape": {
+            "anyOf": [
+              "null",
+              "string"
+            ]
+          }
+        },
+        "avatar_url": {
+          "shape": "string"
+        },
+        "display_name": {
+          "shape": "string"
+        },
+        "disabled": {
+          "shape": "boolean"
+        },
+        "admin": {
+          "shape": "boolean"
+        },
+        "totp_enabled": {
+          "shape": "boolean"
+        },
+        "has_password": {
+          "shape": "boolean"
+        },
+        "created_at": {
+          "shape": "string"
+        }
+      }
+    },
+    "AdminUserDetail": {
+      "object": {
+        "user": {
+          "shape": {
+            "model": "AdminUser"
+          }
+        },
+        "custom_data": {
+          "shape": {
+            "record": {
+              "model": "JSONValue"
+            }
+          }
+        },
+        "has_password": {
+          "shape": "boolean"
+        },
+        "temporary_password_expires_at": {
+          "shape": {
+            "anyOf": [
+              "null",
+              "string"
+            ]
+          }
+        },
+        "totp_paused_until": {
+          "shape": {
+            "anyOf": [
+              "null",
+              "string"
+            ]
+          }
+        },
+        "passkeys": {
+          "shape": {
+            "array": {
+              "model": "Passkey"
+            }
+          }
+        },
+        "recovery_codes_remaining": {
+          "shape": "number"
+        },
+        "session_count": {
+          "shape": "number"
+        },
+        "app_count": {
+          "shape": "number"
+        }
+      }
+    },
+    "Application": {
+      "object": {
+        "revision": {
+          "shape": "number"
+        },
+        "messaging": {
+          "shape": {
+            "model": "ApplicationMessaging"
+          }
+        },
+        "client_id": {
+          "shape": "string"
+        },
+        "name": {
+          "shape": "string"
+        },
+        "name_i18n": {
+          "shape": {
+            "anyOf": [
+              "null",
+              {
+                "record": "string"
+              }
+            ]
+          }
+        },
+        "application_type": {
+          "shape": {
+            "anyOf": [
+              {
+                "const": "traditional_web"
+              },
+              {
+                "const": "spa"
+              },
+              {
+                "const": "native"
+              },
+              {
+                "const": "wechat_mini"
+              },
+              {
+                "const": "alipay_mini"
+              }
+            ]
+          }
+        },
+        "kind": {
+          "shape": {
+            "anyOf": [
+              {
+                "const": "public"
+              },
+              {
+                "const": "confidential"
+              }
+            ]
+          }
+        },
+        "redirect_uris": {
+          "shape": {
+            "array": "string"
+          }
+        },
+        "post_logout_redirect_uris": {
+          "shape": {
+            "array": "string"
+          }
+        },
+        "allowed_scopes": {
+          "shape": {
+            "array": "string"
+          }
+        },
+        "disabled": {
+          "shape": "boolean"
+        },
+        "created_at": {
+          "shape": "string"
+        },
+        "description": {
+          "shape": "string"
+        },
+        "description_i18n": {
+          "shape": {
+            "anyOf": [
+              "null",
+              {
+                "record": "string"
+              }
+            ]
+          }
+        },
+        "branding": {
+          "shape": {
+            "model": "ApplicationBranding"
+          }
+        },
+        "dynamic": {
+          "shape": "boolean"
+        },
+        "allow_device_authorization": {
+          "shape": "boolean"
+        },
+        "allow_impersonation": {
+          "shape": "boolean"
+        },
+        "frontchannel_logout_uri": {
+          "shape": "string"
+        },
+        "frontchannel_logout_session_required": {
+          "shape": "boolean"
+        },
+        "backchannel_logout_uri": {
+          "shape": "string"
+        },
+        "backchannel_logout_session_required": {
+          "shape": "boolean"
+        },
+        "access_token_seconds": {
+          "shape": "number"
+        },
+        "id_token_seconds": {
+          "shape": "number"
+        },
+        "refresh_token_days": {
+          "shape": "number"
+        },
+        "max_session_age_seconds": {
+          "shape": "number"
+        },
+        "allow_without_pkce": {
+          "shape": "boolean"
+        },
+        "require_mfa": {
+          "shape": "boolean"
+        }
+      }
+    },
+    "ApplicationBranding": {
+      "object": {
+        "display_name": {
+          "shape": "string"
+        },
+        "display_name_i18n": {
+          "shape": {
+            "anyOf": [
+              "null",
+              {
+                "record": "string"
+              }
+            ]
+          }
+        },
+        "logo_url": {
+          "shape": "string"
+        },
+        "dark_logo_url": {
+          "shape": "string"
+        },
+        "terms_url": {
+          "shape": "string"
+        },
+        "privacy_url": {
+          "shape": "string"
+        }
+      }
+    },
+    "ApplicationLogoutDelivery": {
+      "object": {
+        "id": {
+          "shape": "number"
+        },
+        "state": {
+          "shape": "string"
+        },
+        "attempts": {
+          "shape": "number"
+        },
+        "last_result": {
+          "shape": "string"
+        },
+        "updated_at": {
+          "shape": "string"
+        },
+        "next_attempt_at": {
+          "shape": "string"
+        }
+      }
+    },
+    "ApplicationMessaging": {
+      "object": {
+        "routes": {
+          "shape": {
+            "model": "MessageRoutes"
+          }
+        },
+        "code_mail_templates": {
+          "shape": {
+            "anyOf": [
+              "null",
+              {
+                "record": {
+                  "model": "MailTemplate"
+                }
+              }
+            ]
+          }
+        },
+        "sms_templates": {
+          "shape": {
+            "anyOf": [
+              "null",
+              {
+                "record": {
+                  "record": {
+                    "model": "SMSTemplate"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "ApplicationSummary": {
+      "object": {
+        "client_id": {
+          "shape": "string"
+        },
+        "name": {
+          "shape": "string"
+        },
+        "name_i18n": {
+          "shape": {
+            "anyOf": [
+              "null",
+              {
+                "record": "string"
+              }
+            ]
+          }
+        },
+        "created_at": {
+          "shape": "string"
+        },
+        "application_type": {
+          "shape": {
+            "anyOf": [
+              {
+                "const": "traditional_web"
+              },
+              {
+                "const": "spa"
+              },
+              {
+                "const": "native"
+              },
+              {
+                "const": "wechat_mini"
+              },
+              {
+                "const": "alipay_mini"
+              }
+            ]
+          }
+        },
+        "kind": {
+          "shape": {
+            "anyOf": [
+              {
+                "const": "public"
+              },
+              {
+                "const": "confidential"
+              }
+            ]
+          }
+        },
+        "disabled": {
+          "shape": "boolean"
+        },
+        "redirect_uris": {
+          "shape": {
+            "array": "string"
+          }
+        },
+        "allowed_scopes": {
+          "shape": {
+            "array": "string"
+          }
+        },
+        "allow_impersonation": {
+          "shape": "boolean"
+        }
+      }
+    },
+    "AuditEvent": {
+      "object": {
+        "event": {
+          "shape": "string"
+        },
+        "label": {
+          "shape": "string"
+        },
+        "target": {
+          "shape": {
+            "anyOf": [
+              {
+                "const": "none"
+              },
+              {
+                "const": "user"
+              },
+              {
+                "const": "application"
+              },
+              {
+                "const": "dynamic_application"
+              },
+              {
+                "const": "connector"
+              },
+              {
+                "const": "delivery"
+              },
+              {
+                "const": "invitation"
+              },
+              {
+                "const": "management_credential"
+              },
+              {
+                "const": "platform_connection"
+              },
+              {
+                "const": "platform_identity"
+              },
+              {
+                "const": "request"
+              },
+              {
+                "const": "instance"
+              }
+            ]
+          }
+        },
+        "failure_only": {
+          "shape": "boolean"
+        }
+      }
+    },
+    "AuditEventGroup": {
+      "object": {
+        "id": {
+          "shape": "string"
+        },
+        "label": {
+          "shape": "string"
+        },
+        "events": {
+          "shape": {
+            "array": {
+              "model": "AuditEvent"
+            }
+          }
+        }
+      }
+    },
+    "AuditRecord": {
+      "object": {
+        "id": {
+          "shape": "number"
+        },
+        "actor": {
+          "shape": "string"
+        },
+        "target": {
+          "shape": "string"
+        },
+        "event": {
+          "shape": "string"
+        },
+        "ip": {
+          "shape": "string"
+        },
+        "created_at": {
+          "shape": "string"
+        },
+        "outcome": {
+          "shape": "string"
+        },
+        "client_id": {
+          "shape": "string"
+        },
+        "request_id": {
+          "shape": "string"
+        },
+        "user_agent": {
+          "shape": "string"
+        },
+        "details": {
+          "shape": {
+            "record": {
+              "model": "JSONValue"
+            }
+          }
+        }
+      }
+    },
+    "CaptchaConfig": {
+      "object": {
+        "provider": {
+          "shape": {
+            "anyOf": [
+              {
+                "const": "turnstile"
+              },
+              {
+                "const": "geetest"
+              }
+            ]
+          }
+        },
+        "public_key": {
+          "shape": "string"
+        }
+      }
+    },
+    "ChallengeResult": {
+      "object": {
+        "challenge_id": {
+          "shape": "string"
+        }
+      }
+    },
+    "Connector": {
+      "object": {
+        "id": {
+          "shape": "string"
+        },
+        "kind": {
+          "shape": "string"
+        },
+        "capability": {
+          "shape": "string"
+        },
+        "name": {
+          "shape": "string"
+        },
+        "configuration": {
+          "shape": {
+            "record": {
+              "model": "JSONValue"
+            }
+          }
+        },
+        "enabled": {
+          "shape": "boolean"
+        },
+        "revision": {
+          "shape": "number"
+        },
+        "created_at": {
+          "shape": "string"
+        },
+        "updated_at": {
+          "shape": "string"
+        },
+        "configured_secrets": {
+          "shape": {
+            "array": "string"
+          }
+        },
+        "credentials_unavailable": {
+          "optional": true,
+          "shape": "boolean"
+        }
+      }
+    },
+    "ConnectorCatalogue": {
+      "object": {
+        "items": {
+          "shape": {
+            "array": {
+              "model": "Connector"
+            }
+          }
+        },
+        "total": {
+          "shape": "number"
+        },
+        "page": {
+          "shape": "number"
+        },
+        "page_size": {
+          "shape": "number"
+        },
+        "drivers": {
+          "shape": {
+            "array": {
+              "model": "ConnectorDriver"
+            }
+          }
+        },
+        "capability_counts": {
+          "shape": {
+            "record": "number"
+          }
+        }
+      }
+    },
+    "ConnectorDriver": {
+      "object": {
+        "kind": {
+          "shape": "string"
+        },
+        "capability": {
+          "shape": "string"
+        },
+        "label": {
+          "shape": "string"
+        },
+        "fields": {
+          "shape": {
+            "array": {
+              "model": "ConnectorField"
+            }
+          }
+        }
+      }
+    },
+    "ConnectorField": {
+      "object": {
+        "key": {
+          "shape": "string"
+        },
+        "label": {
+          "shape": "string"
+        },
+        "type": {
+          "shape": "string"
+        },
+        "required": {
+          "shape": "boolean"
+        },
+        "options": {
+          "optional": true,
+          "shape": {
+            "array": "string"
+          }
+        },
+        "destination": {
+          "optional": true,
+          "shape": "boolean"
+        },
+        "transmitted": {
+          "optional": true,
+          "shape": "boolean"
+        },
+        "default": {
+          "optional": true,
+          "shape": {
+            "anyOf": [
+              "null",
+              "string",
+              "number",
+              "boolean",
+              {
+                "array": {
+                  "model": "JSONValue"
+                }
+              },
+              {
+                "record": {
+                  "model": "JSONValue"
+                }
+              }
+            ]
+          }
+        },
+        "minimum": {
+          "optional": true,
+          "shape": "number"
+        },
+        "maximum": {
+          "optional": true,
+          "shape": "number"
+        }
+      }
+    },
+    "ConsentInteraction": {
+      "object": {
+        "login_hint": {
+          "optional": true,
+          "shape": "string"
+        },
+        "message_delivery": {
+          "optional": true,
+          "shape": {
+            "model": "MessageDeliveryAvailability"
+          }
+        },
+        "client": {
+          "shape": {
+            "object": {
+              "client_id": {
+                "shape": "string"
+              },
+              "name": {
+                "shape": "string"
+              },
+              "name_i18n": {
+                "shape": {
+                  "anyOf": [
+                    "null",
+                    {
+                      "record": "string"
+                    }
+                  ]
+                }
+              },
+              "branding": {
+                "shape": {
+                  "model": "ApplicationBranding"
+                }
+              }
+            }
+          }
+        },
+        "scopes": {
+          "shape": {
+            "array": "string"
+          }
+        },
+        "authenticated": {
+          "shape": "boolean"
+        },
+        "reauthenticate": {
+          "shape": "boolean"
+        },
+        "mfa_required": {
+          "shape": "boolean"
+        },
+        "dynamic": {
+          "optional": true,
+          "shape": "boolean"
+        },
+        "metadata_host": {
+          "optional": true,
+          "shape": "string"
+        },
+        "device": {
+          "optional": true,
+          "shape": "boolean"
+        },
+        "user_code": {
+          "optional": true,
+          "shape": "string"
+        },
+        "status": {
+          "optional": true,
+          "shape": "string"
+        }
+      }
+    },
+    "ContactChallengeResult": {
+      "object": {
+        "channel": {
+          "shape": {
+            "anyOf": [
+              {
+                "const": "email"
+              },
+              {
+                "const": "phone"
+              }
+            ]
+          }
+        },
+        "challenge_id": {
+          "shape": "string"
+        }
+      }
+    },
+    "Delivery": {
+      "object": {
+        "id": {
+          "shape": "number"
+        },
+        "kind": {
+          "shape": "string"
+        },
+        "endpoint_id": {
+          "shape": {
+            "anyOf": [
+              "null",
+              "string"
+            ]
+          }
+        },
+        "event_id": {
+          "shape": "string"
+        },
+        "attempts": {
+          "shape": "number"
+        },
+        "state": {
+          "shape": "string"
+        },
+        "last_status": {
+          "shape": "number"
+        },
+        "last_result": {
+          "shape": "string"
+        },
+        "next_attempt_at": {
+          "shape": "string"
+        },
+        "created_at": {
+          "shape": "string"
+        }
+      }
+    },
+    "DynamicApplication": {
+      "object": {
+        "id": {
+          "shape": "string"
+        },
+        "client_id": {
+          "shape": "string"
+        },
+        "version": {
+          "shape": "number"
+        },
+        "blocked": {
+          "shape": "boolean"
+        },
+        "invalid": {
+          "shape": "boolean"
+        },
+        "fetched_at": {
+          "shape": "string"
+        },
+        "expires_at": {
+          "shape": "string"
+        },
+        "metadata": {
+          "shape": {
+            "record": {
+              "model": "JSONValue"
+            }
+          }
+        }
+      }
+    },
+    "ImpersonationTicket": {
+      "object": {
+        "id": {
+          "shape": "string"
+        },
+        "subject": {
+          "shape": "string"
+        },
+        "actor": {
+          "shape": "string"
+        },
+        "client_id": {
+          "shape": "string"
+        },
+        "scopes": {
+          "shape": {
+            "array": "string"
+          }
+        },
+        "reason": {
+          "shape": "string"
+        },
+        "created_at": {
+          "shape": "string"
+        },
+        "expires_at": {
+          "shape": "string"
+        },
+        "consumed_at": {
+          "shape": {
+            "anyOf": [
+              "null",
+              "string"
+            ]
+          }
+        },
+        "revoked_at": {
+          "shape": {
+            "anyOf": [
+              "null",
+              "string"
+            ]
+          }
+        },
+        "session_id": {
+          "shape": "string"
+        },
+        "session_expires_at": {
+          "shape": {
+            "anyOf": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      }
+    },
+    "InstanceSettings": {
+      "object": {
+        "revision": {
+          "shape": "number"
+        },
+        "message_routes": {
+          "shape": {
+            "model": "MessageRoutes"
+          }
+        },
+        "client_id_metadata_enabled": {
+          "shape": "boolean"
+        },
+        "device_authorization_enabled": {
+          "shape": "boolean"
+        },
+        "security_notifications_sms": {
+          "shape": "boolean"
+        },
+        "sms_templates": {
+          "shape": {
+            "record": {
+              "record": {
+                "model": "SMSTemplate"
+              }
+            }
+          }
+        },
+        "default_locale": {
+          "shape": "string"
+        },
+        "code_mail_templates": {
+          "shape": {
+            "record": {
+              "model": "MailTemplate"
+            }
+          }
+        },
+        "brand_name_i18n": {
+          "shape": {
+            "anyOf": [
+              "null",
+              {
+                "record": "string"
+              }
+            ]
+          }
+        },
+        "brand_tagline_i18n": {
+          "shape": {
+            "anyOf": [
+              "null",
+              {
+                "record": "string"
+              }
+            ]
+          }
+        },
+        "security_notifications": {
+          "shape": "boolean"
+        },
+        "min_length": {
+          "shape": "number"
+        },
+        "min_classes": {
+          "shape": "number"
+        },
+        "reject_repeated": {
+          "shape": "boolean"
+        },
+        "reject_user_info": {
+          "shape": "boolean"
+        },
+        "breach_check": {
+          "shape": "boolean"
+        },
+        "block_words": {
+          "shape": {
+            "array": "string"
+          }
+        },
+        "password_max_age_days": {
+          "shape": "number"
+        },
+        "lockout_attempts": {
+          "shape": "number"
+        },
+        "lockout_window_minutes": {
+          "shape": "number"
+        },
+        "lockout_minutes": {
+          "shape": "number"
+        },
+        "allowed_email_domains": {
+          "shape": {
+            "array": "string"
+          }
+        },
+        "blocked_email_domains": {
+          "shape": {
+            "array": "string"
+          }
+        },
+        "registration": {
+          "shape": "boolean"
+        },
+        "account_session_minutes": {
+          "shape": "number"
+        },
+        "admin_session_minutes": {
+          "shape": "number"
+        },
+        "retention_batch": {
+          "shape": "number"
+        },
+        "brand_logo_url": {
+          "shape": "string"
+        },
+        "brand_logo_light_url": {
+          "shape": "string"
+        },
+        "brand_favicon_url": {
+          "shape": "string"
+        },
+        "brand_tagline": {
+          "shape": "string"
+        },
+        "brand_name": {
+          "shape": "string"
+        },
+        "terms_url": {
+          "shape": "string"
+        },
+        "privacy_url": {
+          "shape": "string"
+        }
+      }
+    },
+    "JSONValue": {
+      "anyOf": [
+        "null",
+        "string",
+        "number",
+        "boolean",
+        {
+          "array": "any"
+        },
+        {
+          "record": "any"
+        }
+      ]
+    },
+    "LinkCompletionResult": {
+      "object": {
+        "password_reset": {
+          "optional": true,
+          "shape": "boolean"
+        },
+        "user": {
+          "optional": true,
+          "shape": {
+            "model": "AccountUser"
+          }
+        },
+        "csrf_token": {
+          "optional": true,
+          "shape": "string"
+        },
+        "password_change_required": {
+          "optional": true,
+          "shape": "boolean"
+        },
+        "mfa_required": {
+          "optional": true,
+          "shape": "boolean"
+        },
+        "challenge_id": {
+          "optional": true,
+          "shape": "string"
+        },
+        "session": {
+          "optional": true,
+          "shape": {
+            "model": "SessionSummary"
+          }
+        }
+      }
+    },
+    "LoginResult": {
+      "object": {
+        "user": {
+          "optional": true,
+          "shape": {
+            "model": "AccountUser"
+          }
+        },
+        "csrf_token": {
+          "optional": true,
+          "shape": "string"
+        },
+        "password_change_required": {
+          "optional": true,
+          "shape": "boolean"
+        },
+        "mfa_required": {
+          "optional": true,
+          "shape": "boolean"
+        },
+        "challenge_id": {
+          "optional": true,
+          "shape": "string"
+        },
+        "session": {
+          "optional": true,
+          "shape": {
+            "model": "SessionSummary"
+          }
+        }
+      }
+    },
+    "LogoutResult": {
+      "object": {
+        "ok": {
+          "optional": true,
+          "shape": "boolean"
+        },
+        "logout_url": {
+          "optional": true,
+          "shape": "string"
+        }
+      }
+    },
+    "MailTemplate": {
+      "object": {
+        "subject": {
+          "shape": "string"
+        },
+        "body": {
+          "shape": "string"
+        }
+      }
+    },
+    "ManagementCredential": {
+      "object": {
+        "client_id": {
+          "shape": "string"
+        },
+        "name": {
+          "shape": "string"
+        },
+        "revision": {
+          "shape": "number"
+        },
+        "created_by": {
+          "shape": "string"
+        },
+        "created_at": {
+          "shape": "string"
+        },
+        "expires_at": {
+          "shape": "string"
+        },
+        "last_used_at": {
+          "shape": {
+            "anyOf": [
+              "null",
+              "string"
+            ]
+          }
+        },
+        "rotated_at": {
+          "shape": {
+            "anyOf": [
+              "null",
+              "string"
+            ]
+          }
+        },
+        "revoked_at": {
+          "shape": {
+            "anyOf": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      }
+    },
+    "MessageDeliveryAvailability": {
+      "object": {
+        "email": {
+          "shape": {
+            "record": "boolean"
+          }
+        },
+        "sms": {
+          "shape": {
+            "record": "boolean"
+          }
+        }
+      }
+    },
+    "MessageRoutes": {
+      "object": {
+        "email": {
+          "shape": {
+            "record": "string"
+          }
+        },
+        "sms": {
+          "shape": {
+            "record": "string"
+          }
+        }
+      }
+    },
+    "MiniProgramConnection": {
+      "object": {
+        "id": {
+          "shape": "string"
+        },
+        "client_id": {
+          "shape": "string"
+        },
+        "platform": {
+          "shape": {
+            "anyOf": [
+              {
+                "const": "wechat"
+              },
+              {
+                "const": "alipay"
+              }
+            ]
+          }
+        },
+        "app_id": {
+          "shape": "string"
+        },
+        "access_mode": {
+          "shape": {
+            "anyOf": [
+              {
+                "const": "direct"
+              },
+              {
+                "const": "delegated"
+              }
+            ]
+          }
+        },
+        "status": {
+          "shape": {
+            "anyOf": [
+              {
+                "const": "pending"
+              },
+              {
+                "const": "authorized"
+              },
+              {
+                "const": "active"
+              },
+              {
+                "const": "revoked"
+              }
+            ]
+          }
+        },
+        "authority_epoch": {
+          "shape": "number"
+        },
+        "component_app_id": {
+          "shape": "string"
+        },
+        "name": {
+          "shape": "string"
+        },
+        "authorized_at": {
+          "shape": {
+            "anyOf": [
+              "null",
+              "string"
+            ]
+          }
+        },
+        "last_checked_at": {
+          "shape": {
+            "anyOf": [
+              "null",
+              "string"
+            ]
+          }
+        },
+        "last_check_result": {
+          "shape": "string"
+        },
+        "created_at": {
+          "shape": "string"
+        },
+        "updated_at": {
+          "shape": "string"
+        }
+      }
+    },
+    "MiniProgramConnectionPage": {
+      "object": {
+        "items": {
+          "shape": {
+            "array": {
+              "model": "MiniProgramConnection"
+            }
+          }
+        },
+        "providers": {
+          "shape": {
+            "array": {
+              "model": "PlatformProvider"
+            }
+          }
+        },
+        "total": {
+          "shape": "number"
+        },
+        "page": {
+          "shape": "number"
+        },
+        "page_size": {
+          "shape": "number"
+        }
+      }
+    },
+    "MutationResult": {
+      "object": {
+        "ok": {
+          "shape": "boolean"
+        }
+      }
+    },
+    "Page<AccountApplication>": {
+      "object": {
+        "items": {
+          "shape": {
+            "array": {
+              "model": "AccountApplication"
+            }
+          }
+        },
+        "total": {
+          "shape": "number"
+        },
+        "page": {
+          "shape": "number"
+        },
+        "page_size": {
+          "shape": "number"
+        }
+      }
+    },
+    "Page<AccountDeletionRequest & { display_name: string; user_exists: boolean; }>": {
+      "object": {
+        "items": {
+          "shape": {
+            "array": {
+              "object": {
+                "id": {
+                  "shape": "string"
+                },
+                "user_uid": {
+                  "shape": "string"
+                },
+                "status": {
+                  "shape": {
+                    "anyOf": [
+                      {
+                        "const": "pending"
+                      },
+                      {
+                        "const": "approved"
+                      },
+                      {
+                        "const": "rejected"
+                      },
+                      {
+                        "const": "withdrawn"
+                      }
+                    ]
+                  }
+                },
+                "rejection_reason": {
+                  "shape": "string"
+                },
+                "reviewer_uid": {
+                  "shape": "string"
+                },
+                "created_at": {
+                  "shape": "string"
+                },
+                "reviewed_at": {
+                  "shape": {
+                    "anyOf": [
+                      "null",
+                      "string"
+                    ]
+                  }
+                },
+                "withdrawn_at": {
+                  "shape": {
+                    "anyOf": [
+                      "null",
+                      "string"
+                    ]
+                  }
+                },
+                "display_name": {
+                  "shape": "string"
+                },
+                "user_exists": {
+                  "shape": "boolean"
+                }
+              }
+            }
+          }
+        },
+        "total": {
+          "shape": "number"
+        },
+        "page": {
+          "shape": "number"
+        },
+        "page_size": {
+          "shape": "number"
+        }
+      }
+    },
+    "Page<AccountSession>": {
+      "object": {
+        "items": {
+          "shape": {
+            "array": {
+              "model": "AccountSession"
+            }
+          }
+        },
+        "total": {
+          "shape": "number"
+        },
+        "page": {
+          "shape": "number"
+        },
+        "page_size": {
+          "shape": "number"
+        }
+      }
+    },
+    "Page<AdminInvitation>": {
+      "object": {
+        "items": {
+          "shape": {
+            "array": {
+              "model": "AdminInvitation"
+            }
+          }
+        },
+        "total": {
+          "shape": "number"
+        },
+        "page": {
+          "shape": "number"
+        },
+        "page_size": {
+          "shape": "number"
+        }
+      }
+    },
+    "Page<AdminSession>": {
+      "object": {
+        "items": {
+          "shape": {
+            "array": {
+              "model": "AdminSession"
+            }
+          }
+        },
+        "total": {
+          "shape": "number"
+        },
+        "page": {
+          "shape": "number"
+        },
+        "page_size": {
+          "shape": "number"
+        }
+      }
+    },
+    "Page<AdminUser>": {
+      "object": {
+        "items": {
+          "shape": {
+            "array": {
+              "model": "AdminUser"
+            }
+          }
+        },
+        "total": {
+          "shape": "number"
+        },
+        "page": {
+          "shape": "number"
+        },
+        "page_size": {
+          "shape": "number"
+        }
+      }
+    },
+    "Page<ApplicationLogoutDelivery>": {
+      "object": {
+        "items": {
+          "shape": {
+            "array": {
+              "model": "ApplicationLogoutDelivery"
+            }
+          }
+        },
+        "total": {
+          "shape": "number"
+        },
+        "page": {
+          "shape": "number"
+        },
+        "page_size": {
+          "shape": "number"
+        }
+      }
+    },
+    "Page<ApplicationSummary>": {
+      "object": {
+        "items": {
+          "shape": {
+            "array": {
+              "model": "ApplicationSummary"
+            }
+          }
+        },
+        "total": {
+          "shape": "number"
+        },
+        "page": {
+          "shape": "number"
+        },
+        "page_size": {
+          "shape": "number"
+        }
+      }
+    },
+    "Page<AuditRecord>": {
+      "object": {
+        "items": {
+          "shape": {
+            "array": {
+              "model": "AuditRecord"
+            }
+          }
+        },
+        "total": {
+          "shape": "number"
+        },
+        "page": {
+          "shape": "number"
+        },
+        "page_size": {
+          "shape": "number"
+        }
+      }
+    },
+    "Page<Delivery>": {
+      "object": {
+        "items": {
+          "shape": {
+            "array": {
+              "model": "Delivery"
+            }
+          }
+        },
+        "total": {
+          "shape": "number"
+        },
+        "page": {
+          "shape": "number"
+        },
+        "page_size": {
+          "shape": "number"
+        }
+      }
+    },
+    "Page<DynamicApplication>": {
+      "object": {
+        "items": {
+          "shape": {
+            "array": {
+              "model": "DynamicApplication"
+            }
+          }
+        },
+        "total": {
+          "shape": "number"
+        },
+        "page": {
+          "shape": "number"
+        },
+        "page_size": {
+          "shape": "number"
+        }
+      }
+    },
+    "Page<ImpersonationTicket>": {
+      "object": {
+        "items": {
+          "shape": {
+            "array": {
+              "model": "ImpersonationTicket"
+            }
+          }
+        },
+        "total": {
+          "shape": "number"
+        },
+        "page": {
+          "shape": "number"
+        },
+        "page_size": {
+          "shape": "number"
+        }
+      }
+    },
+    "Page<ManagementCredential>": {
+      "object": {
+        "items": {
+          "shape": {
+            "array": {
+              "model": "ManagementCredential"
+            }
+          }
+        },
+        "total": {
+          "shape": "number"
+        },
+        "page": {
+          "shape": "number"
+        },
+        "page_size": {
+          "shape": "number"
+        }
+      }
+    },
+    "Page<PersonalToken>": {
+      "object": {
+        "items": {
+          "shape": {
+            "array": {
+              "model": "PersonalToken"
+            }
+          }
+        },
+        "total": {
+          "shape": "number"
+        },
+        "page": {
+          "shape": "number"
+        },
+        "page_size": {
+          "shape": "number"
+        }
+      }
+    },
+    "Page<PlatformIdentity>": {
+      "object": {
+        "items": {
+          "shape": {
+            "array": {
+              "model": "PlatformIdentity"
+            }
+          }
+        },
+        "total": {
+          "shape": "number"
+        },
+        "page": {
+          "shape": "number"
+        },
+        "page_size": {
+          "shape": "number"
+        }
+      }
+    },
+    "Passkey": {
+      "object": {
+        "id": {
+          "shape": "string"
+        },
+        "name": {
+          "shape": "string"
+        },
+        "created_at": {
+          "shape": "string"
+        }
+      }
+    },
+    "PasskeyChallenge": {
+      "object": {
+        "publicKey": {
+          "shape": {
+            "model": "PasskeyJSON"
+          }
+        },
+        "challenge_id": {
+          "shape": "string"
+        }
+      }
+    },
+    "PasskeyJSON": {
+      "record": {
+        "model": "JSONValue"
+      }
+    },
+    "PersonalToken": {
+      "object": {
+        "usable": {
+          "shape": "boolean"
+        },
+        "id": {
+          "shape": "string"
+        },
+        "name": {
+          "shape": "string"
+        },
+        "created_at": {
+          "shape": "string"
+        },
+        "expires_at": {
+          "shape": "string"
+        },
+        "last_used_at": {
+          "shape": {
+            "anyOf": [
+              "null",
+              "string"
+            ]
+          }
+        },
+        "rotated_at": {
+          "shape": {
+            "anyOf": [
+              "null",
+              "string"
+            ]
+          }
+        },
+        "revoked_at": {
+          "shape": {
+            "anyOf": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      }
+    },
+    "PlatformIdentity": {
+      "object": {
+        "id": {
+          "shape": "string"
+        },
+        "platform": {
+          "shape": "string"
+        },
+        "app_id": {
+          "shape": "string"
+        },
+        "subject_kind": {
+          "shape": "string"
+        },
+        "created_at": {
+          "shape": "string"
+        }
+      }
+    },
+    "PlatformProvider": {
+      "object": {
+        "platform": {
+          "shape": {
+            "anyOf": [
+              {
+                "const": "wechat"
+              },
+              {
+                "const": "alipay"
+              }
+            ]
+          }
+        },
+        "configured": {
+          "shape": "boolean"
+        },
+        "component_app_id": {
+          "shape": "string"
+        }
+      }
+    },
+    "PublicConfig": {
+      "object": {
+        "message_delivery": {
+          "optional": true,
+          "shape": {
+            "model": "MessageDeliveryAvailability"
+          }
+        },
+        "avatar_upload_enabled": {
+          "shape": "boolean"
+        },
+        "captcha": {
+          "shape": {
+            "anyOf": [
+              "null",
+              {
+                "model": "CaptchaConfig"
+              }
+            ]
+          }
+        },
+        "default_locale": {
+          "shape": "string"
+        },
+        "brand_logo_url": {
+          "shape": "string"
+        },
+        "brand_logo_light_url": {
+          "shape": "string"
+        },
+        "brand_favicon_url": {
+          "shape": "string"
+        },
+        "brand_tagline": {
+          "shape": "string"
+        },
+        "brand_name": {
+          "shape": "string"
+        },
+        "brand_name_i18n": {
+          "shape": {
+            "anyOf": [
+              "null",
+              {
+                "record": "string"
+              }
+            ]
+          }
+        },
+        "brand_tagline_i18n": {
+          "shape": {
+            "anyOf": [
+              "null",
+              {
+                "record": "string"
+              }
+            ]
+          }
+        },
+        "terms_url": {
+          "shape": "string"
+        },
+        "privacy_url": {
+          "shape": "string"
+        },
+        "password_min_length": {
+          "shape": "number"
+        },
+        "registration": {
+          "shape": "boolean"
+        },
+        "email_enabled": {
+          "shape": "boolean"
+        },
+        "sms_enabled": {
+          "shape": "boolean"
+        },
+        "account_url": {
+          "shape": "string"
+        }
+      }
+    },
+    "QueuedResult": {
+      "object": {
+        "queued": {
+          "shape": "boolean"
+        }
+      }
+    },
+    "ReauthenticationResult": {
+      "object": {
+        "csrf_token": {
+          "shape": "string"
+        },
+        "ok": {
+          "shape": "boolean"
+        }
+      }
+    },
+    "SMSTemplate": {
+      "object": {
+        "template_id": {
+          "shape": "string"
+        },
+        "sign_name": {
+          "shape": "string"
+        },
+        "parameters": {
+          "shape": {
+            "record": "string"
+          }
+        },
+        "parameter_order": {
+          "shape": {
+            "anyOf": [
+              "null",
+              {
+                "array": "string"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "SessionLocation": {
+      "object": {
+        "country_code": {
+          "shape": "string"
+        },
+        "names": {
+          "shape": {
+            "record": "string"
+          }
+        }
+      }
+    },
+    "SessionResult": {
+      "object": {
+        "user": {
+          "shape": {
+            "anyOf": [
+              "null",
+              {
+                "model": "AccountUser"
+              }
+            ]
+          }
+        },
+        "csrf_token": {
+          "shape": "string"
+        },
+        "session": {
+          "optional": true,
+          "shape": {
+            "model": "SessionSummary"
+          }
+        }
+      }
+    },
+    "SessionSummary": {
+      "object": {
+        "id": {
+          "shape": "string"
+        },
+        "audience": {
+          "shape": "string"
+        },
+        "method": {
+          "shape": "string"
+        },
+        "mfa": {
+          "shape": "boolean"
+        },
+        "auth_time": {
+          "shape": "string"
+        },
+        "expires_at": {
+          "shape": "string"
+        }
+      }
+    },
+    "UserMetric": {
+      "object": {
+        "count": {
+          "shape": "number"
+        },
+        "delta": {
+          "shape": "number"
+        }
+      }
+    }
+  }
+}

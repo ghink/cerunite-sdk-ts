@@ -1,0 +1,42 @@
+name: Verify TypeScript SDK
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  sdk:
+    runs-on: node-24-alpine
+    defaults:
+      run:
+        working-directory: cerunite-sdk-ts
+    steps:
+      - name: Install the tools for checkout and standards checks
+        shell: sh
+        working-directory: .
+        run: apk add --no-cache bash ca-certificates git python3
+      - uses: actions/checkout@v4
+        with:
+          path: cerunite-sdk-ts
+          persist-credentials: false
+      - run: npm ci --prefix .standards && npm run --prefix .standards check
+      - name: Compare with the configured canonical standards
+        env:
+          CERUNITE_STANDARDS_URL: ${{ vars.CERUNITE_STANDARDS_URL }}
+          CERUNITE_STANDARDS_REF: ${{ vars.CERUNITE_STANDARDS_REF }}
+        run: bash .standards/verify-canonical.sh
+      - name: Check out cerunite-core
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ gitea.repository_owner }}/cerunite-core
+          ref: ${{ vars.CERUNITE_CORE_REF || 'main' }}
+          path: cerunite-core
+          token: ${{ secrets.CERUNITE_CI_READ_TOKEN || secrets.GITEA_TOKEN }}
+          persist-credentials: false
+      - run: npm ci
+      - name: Compare the catalogue, error codes and response shapes with the backend
+        env:
+          CERUNITE_CORE_ROOT: ../cerunite-core
+        run: npm run check:contract
+      - run: npm run check
+      - run: npm test
+        env:
+          CERUNITE_CORE_ROOT: ../cerunite-core

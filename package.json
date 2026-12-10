@@ -1,0 +1,88 @@
+{
+  "name": "@cerunite/sdk",
+  "version": "0.0.0-dev",
+  "private": true,
+  "sideEffects": false,
+  "type": "module",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      }
+    },
+    "./mini": {
+      "import": {
+        "types": "./dist/mini.d.ts",
+        "default": "./dist/mini.js"
+      },
+      "require": {
+        "types": "./dist/cjs/mini.d.ts",
+        "default": "./dist/cjs/mini.js"
+      }
+    },
+    "./native": {
+      "import": {
+        "types": "./dist/native.d.ts",
+        "default": "./dist/native/index.mjs"
+      },
+      "require": {
+        "types": "./dist/cjs/native.d.ts",
+        "default": "./dist/native/index.js"
+      }
+    },
+    "./api": {
+      "import": {
+        "types": "./dist/api.d.ts",
+        "default": "./dist/api.js"
+      },
+      "require": {
+        "types": "./dist/cjs/api.d.ts",
+        "default": "./dist/cjs/api.js"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && tsc -p tsconfig.cjs.json && node scripts/finalise.mjs",
+    "test": "node --test test/*.test.mjs",
+    "pretest": "npm run check:api && npm run build",
+    "generate:api": "node scripts/api-catalogue.mjs && node scripts/api-error-codes.mjs && node scripts/api-shapes.mjs",
+    "check:api": "node scripts/api-catalogue.mjs --check && node scripts/api-error-codes.mjs --check && node scripts/api-shapes.mjs --check",
+    "check:contract": "node scripts/api-catalogue.mjs --check --backend && node scripts/api-error-codes.mjs --check --backend && node scripts/api-shapes.mjs --check",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "format": "prettier --write src scripts test eslint.config.js package.json tsconfig*.json .gitea/workflows",
+    "format:check": "prettier --check src scripts test eslint.config.js package.json tsconfig*.json .gitea/workflows",
+    "check": "npm run typecheck && npm run lint && npm run format:check"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.5",
+    "@types/jsrsasign": "10.5.15",
+    "core-js-pure": "3.51.0",
+    "esbuild": "0.28.2",
+    "eslint": "9.39.4",
+    "eslint-config-prettier": "10.1.9",
+    "miniprogram-api-typings": "5.3.1",
+    "prettier": "3.10.1",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "8.74.0"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "dependencies": {
+    "jsrsasign": "11.1.4"
+  },
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "miniprogram": "./dist/native"
+}

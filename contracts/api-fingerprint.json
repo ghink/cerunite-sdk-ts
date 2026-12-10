@@ -1,0 +1,26 @@
+{
+  "declarations": {
+    "entries": 285,
+    "sha256": "e3eeb462b659e34a24c082c818c6c7d88c90814ba903c7b0470d8bea532475c8"
+  },
+  "errors": {
+    "entries": 283,
+    "sha256": "e3acde4d66887882117a61363825ffad5527c8c97a5a0d1bd43c48871dfed583"
+  },
+  "models": {
+    "entries": 436,
+    "sha256": "422688daf8943f2352fc3980879eaacecd1b5f7b596cb96b4ea6338924185bc0"
+  },
+  "operations": {
+    "entries": 135,
+    "sha256": "706826542113064ff7726c288f6057043df238a82203eca8697164e88b366dd6"
+  },
+  "package": {
+    "entries": 10,
+    "sha256": "6e6888fe70611977dd411f4630a9ee65c24664ba7d0fb2b255829d6fc15ed243"
+  },
+  "responses": {
+    "entries": 186,
+    "sha256": "633becbcb764b67b7d0834074bf6a7d33dd8aa86d571efdd02964554574fba3f"
+  }
+}
