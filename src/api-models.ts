@@ -769,6 +769,8 @@ export interface Delivery {
   id: number;
   /** 标识通知投递类别 */
   kind: string;
+  /** 区分验证码的实际用途和管理员测试 */
+  purpose?: string;
   /** 标识通知的投递目的地 */
   endpoint_id: string | null;
   /** 标识正在通知的事件 */
@@ -807,6 +809,8 @@ export interface MailTemplate {
   subject: string;
   /** 包含翻译后的电子邮件正文模板 */
   body: string;
+  /** 供支持富文本的邮件客户端显示的可选 HTML 正文 */
+  html?: string;
 }
 /** 描述了一个已批准的短信模板 */
 export interface SMSTemplate {
