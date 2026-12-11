@@ -2,6 +2,8 @@ name: Verify TypeScript SDK
 on: [push, pull_request]
 permissions:
   contents: read
+env:
+  RUNNER_MIRROR: http://mirrors.98e-1.net
 jobs:
   sdk:
     runs-on: node-24-alpine
@@ -12,7 +14,11 @@ jobs:
       - name: Install the tools for checkout and standards checks
         shell: sh
         working-directory: .
-        run: apk add --no-cache bash ca-certificates git python3
+        run: |
+          # 沿用运行器的 Alpine 镜像，保留基础镜像的版本和仓库分支
+          # cspell:ignore alpinelinux
+          sed -E -i "s#https?://dl-cdn\.alpinelinux\.org/alpine#${RUNNER_MIRROR}/alpine#g" /etc/apk/repositories
+          apk add --no-cache bash ca-certificates git python3
       - uses: actions/checkout@v4
         with:
           path: cerunite-sdk-ts
