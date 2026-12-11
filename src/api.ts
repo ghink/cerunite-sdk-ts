@@ -31,6 +31,9 @@ const configuring = { operation: "api.configure" };
 const maxTimeoutMs = 120000;
 const downloadResponseLimit = 64 * 1024 * 1024;
 const avatarBodyLimit = 5 * 1024 * 1024;
+const templateBodyLimit = 4 * 1024 * 1024;
+// 服务端可能将 HTML 中的单字节符号编码为六个 JSON 字符，另预留配置字段的空间
+const templateResponseLimit = templateBodyLimit * 6 + jsonResponseLimit;
 const methodToken = /^[!#$%&'*+.^_`|~A-Za-z0-9-]+$/;
 const forbiddenMethod = /^(CONNECT|TRACE|TRACK)$/i;
 const languageRange =
@@ -273,27 +276,37 @@ function apiTarget(origin: string, path: string, context: ApiErrorContext): stri
   return target;
 }
 
-/** 选择头像操作的上传额度，其他操作则遵循一般限制 */
-function binaryBodyLimit(path: string, method: string): number {
-  const pathname = path.split("?", 1)[0] ?? "";
-  return method.toUpperCase() === "POST" &&
+/** 仅为上传头像和管理邮件模板的接口扩大传输上限 */
+function transferLimits(path: string, method: string) {
+  const pathname = (path.split("?", 1)[0] ?? "").replace(/\/$/, "");
+  const verb = method.toUpperCase();
+  const avatar =
+    verb === "POST" &&
     (pathname === apiOperations.postAccountAvatar.path ||
-      /^\/admin\/users\/[^/]+\/avatar$/.test(pathname))
-    ? avatarBodyLimit
-    : requestBodyLimit;
+      /^\/admin\/users\/[^/]+\/avatar$/.test(pathname));
+  const templates =
+    ((verb === "GET" || verb === "PATCH") &&
+      (pathname === apiOperations.getAdminSettings.path ||
+        /^\/admin\/clients\/[^/]+$/.test(pathname))) ||
+    (verb === "POST" && pathname === apiOperations.postAdminClients.path);
+  return {
+    binary: avatar ? avatarBodyLimit : requestBodyLimit,
+    json: templates ? templateBodyLimit : requestBodyLimit,
+    response: templates ? templateResponseLimit : jsonResponseLimit,
+  };
 }
 
 /** 编码一个请求体，并限制其媒体类型的数量 */
 function encodeRequestBody(
   value: unknown,
   binary: boolean,
-  binaryLimit: number,
+  limit: number,
   context: ApiErrorContext,
 ): Blob | string | undefined {
   // 二进制请求按文件字节数检查上限，JSON 请求按序列化后的正文检查
   if (binary) {
     const body = value as Blob;
-    if (body.size > binaryLimit) throw new ApiError(ErrRequestTooLarge, context);
+    if (body.size > limit) throw new ApiError(ErrRequestTooLarge, context);
     return body;
   }
   if (value === undefined) return undefined;
@@ -304,7 +317,7 @@ function encodeRequestBody(
   } catch (cause) {
     throw new ApiError(ErrApiInput, context, cause);
   }
-  if (typeof body === "string" && requestTextTooLarge(body))
+  if (typeof body === "string" && requestTextTooLarge(body, limit))
     throw new ApiError(ErrRequestTooLarge, context);
   return body;
 }
@@ -415,7 +428,7 @@ export class CeruniteAPI {
     binaryResponse: boolean,
     context: ApiErrorContext,
     suggestedAudience: ApiAudience,
-    binaryLimit: number,
+    limits: ReturnType<typeof transferLimits>,
   ) {
     const configuredAudience =
       this.options.audience === undefined ? suggestedAudience : this.options.audience;
@@ -457,7 +470,12 @@ export class CeruniteAPI {
     if (!Number.isInteger(timeout) || timeout < 1 || timeout > maxTimeoutMs)
       throw new ApiError(ErrApiInput, context);
 
-    const requestBody = encodeRequestBody(options.body, binary, binaryLimit, context);
+    const requestBody = encodeRequestBody(
+      options.body,
+      binary,
+      binary ? limits.binary : limits.json,
+      context,
+    );
     return { headers, timeout, requestBody };
   }
 
@@ -465,6 +483,7 @@ export class CeruniteAPI {
   private async decodeResponse(
     response: Response,
     binaryResponse: boolean,
+    responseLimit: number,
     signal: AbortSignal,
     context: ApiErrorContext,
   ): Promise<unknown> {
@@ -474,7 +493,7 @@ export class CeruniteAPI {
     try {
       bytes = await boundedResponseBytes(
         response,
-        download ? downloadResponseLimit : jsonResponseLimit,
+        response.ok ? (download ? downloadResponseLimit : responseLimit) : jsonResponseLimit,
         signal,
         context,
       );
@@ -540,12 +559,13 @@ export class CeruniteAPI {
     // 先确定路由和目标地址，再据此选择凭据适用范围与请求体大小上限
     const validatedPath = apiPath(path, method, context);
     const target = apiTarget(this.origin, validatedPath, context);
+    const limits = transferLimits(validatedPath, method);
     const { headers, timeout, requestBody } = this.requestPlan(
       options,
       binaryResponse,
       context,
       suggestedAudience ?? defaultAudience(validatedPath),
-      binaryBodyLimit(validatedPath, method),
+      limits,
     );
 
     const request: RequestInit = {
@@ -557,7 +577,7 @@ export class CeruniteAPI {
       ...(options.signal && { signal: options.signal }),
       ...(requestBody !== undefined && { body: requestBody }),
     };
-    return this.exchange(target, request, timeout, context, binaryResponse);
+    return this.exchange(target, request, timeout, context, binaryResponse, limits.response);
   }
 
   /** 对传输层和解码应用一个截止日期，并保留任何接收到的响应元数据 */
@@ -567,6 +587,7 @@ export class CeruniteAPI {
     timeout: number,
     context: ApiErrorContext,
     binaryResponse: boolean,
+    responseLimit: number,
   ): Promise<unknown> {
     // 将调用者的取消操作和截止日期与一个 abort 信号关联起来
     const controller = new AbortController();
@@ -594,6 +615,7 @@ export class CeruniteAPI {
       const result = await this.decodeResponse(
         response,
         binaryResponse,
+        responseLimit,
         controller.signal,
         context,
       );

@@ -498,9 +498,9 @@ test("body limits count UTF-8 bytes and preserve the avatar upload allowance", a
   const avatar = 5 * 1024 * 1024;
 
   const full = "😀".repeat(limit / 4 - 1) + "ab";
-  await api.request("/admin/settings", { method: "PATCH", body: full });
+  await api.request("/account/profile", { method: "PATCH", body: full });
   await assert.rejects(
-    api.request("/admin/settings", { method: "PATCH", body: full + "字" }),
+    api.request("/account/profile", { method: "PATCH", body: full + "字" }),
     (error) => error.is(ErrRequestTooLarge),
   );
 
@@ -521,6 +521,60 @@ test("body limits count UTF-8 bytes and preserve the avatar upload allowance", a
     (error) => error.is(ErrRequestTooLarge),
   );
   assert.equal(sent, 2);
+});
+
+test("only template management operations can send and read large email designs", async () => {
+  const html = "<p>{{code}}</p>" + "A".repeat(1100 * 1024);
+  const data = { code_mail_templates: { en: { subject: "Code", html } } };
+  let sent = 0;
+  const api = new CeruniteAPI({
+    baseURL: "https://id.test",
+    /** 原样返回模板，覆盖保存时的响应和再次读取的响应 */
+    fetch: async (_url, options) => {
+      sent++;
+      if (options.body) assert.deepEqual(JSON.parse(options.body), data);
+      return response(data);
+    },
+  });
+
+  // 只有能够返回完整邮件模板的操作才使用管理额度
+  for (const [method, route] of [
+    ["PATCH", "/admin/settings"],
+    ["GET", "/admin/settings"],
+    ["POST", "/admin/clients"],
+    ["PATCH", "/admin/clients/test"],
+    ["GET", "/admin/clients/test"],
+  ]) {
+    assert.deepEqual(
+      await api.request(route, { method, ...(method !== "GET" && { body: data }) }),
+      data,
+    );
+  }
+
+  for (const [method, path, body] of [
+    ["PATCH", "/account/profile", data],
+    ["POST", "/admin/settings", data],
+    ["PATCH", "/admin/clients/test/branding", data],
+    ["PATCH", "/admin/settings", "字".repeat(Math.ceil((4 * 1024 * 1024) / 3))],
+  ]) {
+    await assert.rejects(api.request(path, { method, body }), (error) =>
+      error.is(ErrRequestTooLarge),
+    );
+  }
+  assert.equal(sent, 5);
+  await assert.rejects(api.request("/admin/clients"), (error) => error.is(ErrResponseTooLarge));
+});
+
+test("HTML escaping on the server does not prevent reopening an accepted template", async () => {
+  const count = 1536 * 1024;
+  const api = new CeruniteAPI({
+    baseURL: "https://id.test",
+    /** 模拟 Go 将 HTML 中的与号逐个转义后的管理响应 */
+    fetch: async () =>
+      new Response('{"code":200,"data":{"html":"' + "\\u0026".repeat(count) + '"}}'),
+  });
+  const result = await api.request("/admin/settings");
+  assert.equal(result.html, "&".repeat(count));
 });
 
 test("cancellation retains an overflow that has already failed response decoding", async () => {

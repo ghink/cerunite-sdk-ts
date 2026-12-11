@@ -24,6 +24,7 @@ import type {
   Delivery,
   ApplicationLogoutDelivery,
   InstanceSettings,
+  MailTemplateInput,
   AdminStatistics,
   ConsentInteraction,
   DynamicApplication,
@@ -737,7 +738,9 @@ export interface ApiBodies {
     blocked: boolean;
   };
   /** 为实例设置更新提供载荷信息 */
-  patchAdminSettings: Partial<Omit<InstanceSettings, "revision">> & {
+  patchAdminSettings: Partial<Omit<InstanceSettings, "revision" | "code_mail_templates">> & {
+    /** 保存仅含 HTML 或带自定义纯文本的邮件模板 */
+    code_mail_templates?: Record<string, MailTemplateInput>;
     /** 提供最后一次观察到的设置修订，用于并发变更检测 */
     expected_revision: number;
   };

@@ -42,6 +42,22 @@ type KnownFailureCode = Assert<
 type OpenFailureCode = Assert<string extends ApiError["errorCode"] ? true : false>;
 
 const api = new CeruniteAPI({ baseURL: "https://id.example.test" });
+const templates = { en: { subject: "Sign in", html: "<p>{{code}}</p>" } };
+void api.call("patchAdminSettings", {
+  body: { expected_revision: 1, code_mail_templates: templates },
+});
+
+void api.call("patchAdminClientsById", {
+  params: { id: "client" },
+  body: {
+    messaging: {
+      routes: { email: {}, sms: {} },
+      sms_templates: null,
+      code_mail_templates: templates,
+    },
+  },
+});
+
 const user: Promise<AdminUserDetail> = api.call("getAdminUsersByUid", {
   params: { uid: "abc123def456" },
 });

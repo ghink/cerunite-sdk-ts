@@ -457,7 +457,7 @@ export interface ApplicationInput {
     "platform" | "app_id" | "app_secret" | "private_key" | "public_key"
   >;
   /** 配置特定应用的投递路由和消息模板 */
-  messaging?: ApplicationMessaging;
+  messaging?: ApplicationMessagingInput;
   /** 包含此资源的显示标签 */
   name: string;
   /** 选择应用身份验证类别 */
@@ -812,6 +812,9 @@ export interface MailTemplate {
   /** 供支持富文本的邮件客户端显示的可选 HTML 正文 */
   html?: string;
 }
+/** 写入模板时，填写 HTML 即可省略纯文本正文 */
+export type MailTemplateInput = Partial<MailTemplate> &
+  (MailTemplate | Required<Pick<MailTemplate, "subject" | "html">>);
 /** 描述了一个已批准的短信模板 */
 export interface SMSTemplate {
   /** 标识已批准的短信提供方模板 */
@@ -1065,6 +1068,12 @@ export interface ApplicationMessaging {
   /** 将消息目的和语言映射到批准的短信模板 */
   sms_templates: Record<string, Record<string, SMSTemplate>> | null;
 }
+
+/** 创建和更新应用时共用的投递设置 */
+export type ApplicationMessagingInput = Omit<ApplicationMessaging, "code_mail_templates"> & {
+  /** 接受同时或分别提供两种正文的邮件模板 */
+  code_mail_templates: Record<string, MailTemplateInput> | null;
+};
 
 /** 仅提供应用设置，同时保留省略的字段 */
 export type ApplicationUpdateInput = Partial<Omit<ApplicationInput, "mini_program">> & {
