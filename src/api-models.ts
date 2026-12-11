@@ -110,6 +110,8 @@ export interface PublicConfig {
   password_min_length: number;
   /** 控制新账号注册是否可用 */
   registration: boolean;
+  /** 有可用验证码渠道时，决定登录页首先显示的表单 */
+  login_preference: "password" | "code";
   /** 报告电子邮件身份验证是否可用 */
   email_enabled: boolean;
   /** 报告是否支持短信认证 */
@@ -823,6 +825,8 @@ export interface InstanceSettings {
   revision: number;
   /** 为连接器分配用于投递的联络人用途 */
   message_routes: MessageRoutes;
+  /** 为未指定发送方的投递用途分别排列邮件和短信连接器 */
+  message_priority: MessagePriority;
   /** 通过 HTTPS 客户端元数据实现应用发现 */
   client_id_metadata_enabled: boolean;
   /** 启用设备授权流程 */
@@ -867,6 +871,8 @@ export interface InstanceSettings {
   blocked_email_domains: string[];
   /** 控制新账号注册是否可用 */
   registration: boolean;
+  /** 有可用验证码渠道时，决定登录页首先显示的表单 */
+  login_preference: "password" | "code";
   /** 设置新生成的账号浏览器会话的时长（单位：分钟） */
   account_session_minutes: number;
   /** 设置新颁发的管理员浏览器会话的寿命（以分钟为单位） */
@@ -1031,6 +1037,13 @@ export interface MessageDeliveryAvailability {
   email: Record<string, boolean>;
   /** 将短信投递目的映射到当前的可用状态 */
   sms: Record<string, boolean>;
+}
+/** 按投递的优先顺序列出各渠道的连接器 */
+export interface MessagePriority {
+  /** 邮件发送方按优先顺序排列 */
+  email: string[];
+  /** 短信发送方按优先顺序排列 */
+  sms: string[];
 }
 /** 为投递目的分配电子邮件和短信连接器 */
 export interface MessageRoutes {

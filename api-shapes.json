@@ -2105,6 +2105,11 @@
             "model": "MessageRoutes"
           }
         },
+        "message_priority": {
+          "shape": {
+            "model": "MessagePriority"
+          }
+        },
         "client_id_metadata_enabled": {
           "shape": "boolean"
         },
@@ -2200,6 +2205,18 @@
         },
         "registration": {
           "shape": "boolean"
+        },
+        "login_preference": {
+          "shape": {
+            "anyOf": [
+              {
+                "const": "password"
+              },
+              {
+                "const": "code"
+              }
+            ]
+          }
         },
         "account_session_minutes": {
           "shape": "number"
@@ -2393,6 +2410,20 @@
         "sms": {
           "shape": {
             "record": "boolean"
+          }
+        }
+      }
+    },
+    "MessagePriority": {
+      "object": {
+        "email": {
+          "shape": {
+            "array": "string"
+          }
+        },
+        "sms": {
+          "shape": {
+            "array": "string"
           }
         }
       }
@@ -3074,6 +3105,18 @@
         },
         "registration": {
           "shape": "boolean"
+        },
+        "login_preference": {
+          "shape": {
+            "anyOf": [
+              {
+                "const": "password"
+              },
+              {
+                "const": "code"
+              }
+            ]
+          }
         },
         "email_enabled": {
           "shape": "boolean"
