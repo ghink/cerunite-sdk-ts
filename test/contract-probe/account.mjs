@@ -74,7 +74,7 @@ export async function holdingsStage(probe, browser, own, passkey) {
   const enrolment = {
     challenge_id: challenge?.challenge_id,
     name: "Contract authenticator",
-    credential: passkey.register(challenge?.publicKey),
+    credential: passkey.register(challenge?.public_key),
   };
   await probe.returns(api, "postAccountPasskeysFinish", { body: enrolment });
   await probe.returns(api, "deleteAccountPasskeysById", {

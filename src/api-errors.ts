@@ -131,10 +131,10 @@ export class ApiError extends SdkError {
       ...super.toJSON(),
       status: this.status,
       code: this.code,
-      errorCode: this.errorCode,
-      errorKey: this.errorKey,
-      publicMessage: this.publicMessage,
-      retryAfter: this.retryAfter,
+      error_code: this.errorCode,
+      error_key: this.errorKey,
+      public_message: this.publicMessage,
+      retry_after: this.retryAfter,
       validation: this.validation,
     };
   }

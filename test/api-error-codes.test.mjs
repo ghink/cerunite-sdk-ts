@@ -46,7 +46,7 @@ for (const { entry, sdk } of builds) {
     assert.equal(error.errorCode, "username_taken");
     assert.equal(error.knownErrorCode, "username_taken");
     assert.equal(error.errorKey, undefined);
-    assert.equal(error.toJSON().errorCode, "username_taken");
+    assert.equal(error.toJSON().error_code, "username_taken");
     assert.equal(error.context.operation, "api.request");
   });
 
@@ -69,7 +69,7 @@ for (const { entry, sdk } of builds) {
     const outer = new sdk.SdkError(sdk.ErrNetworkError, {}, wrapped);
     assert.equal(outer.as(sdk.ApiError).errorCode, wrapped.errorCode);
     assert.deepEqual(
-      [JSON.parse(JSON.stringify(wrapped)).errorCode, wrapped.toJSON().errorKey],
+      [JSON.parse(JSON.stringify(wrapped)).error_code, wrapped.toJSON().error_key],
       ["account_authentication_required", "authentication_required"],
     );
   });
@@ -91,7 +91,7 @@ for (const { entry, sdk } of builds) {
     }
     const absent = await failure(sdk, { msg: "conflict" });
     assert.equal(absent.errorCode, undefined);
-    assert.equal("errorCode" in JSON.parse(JSON.stringify(absent)), false);
+    assert.equal("error_code" in JSON.parse(JSON.stringify(absent)), false);
   });
 
   test(`the exported code list matches the repository catalogue in ${entry}`, () => {

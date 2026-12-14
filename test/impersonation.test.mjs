@@ -244,7 +244,7 @@ test("stored transaction is scoped to issuer, client, purpose, identities and ti
     },
     /** 更改所属客户端 */
     client: (tx) => {
-      tx.clientID = "other";
+      tx.client_id = "other";
     },
     /** 替代浏览器登录操作 */
     purpose: (tx) => {
@@ -253,11 +253,11 @@ test("stored transaction is scoped to issuer, client, purpose, identities and ti
 
     /** 终止事务 */
     expired: (tx) => {
-      tx.expiresAt = 0;
+      tx.expires_at = 0;
     },
     /** 将生命周期延长至超出规定的限制 */
     future: (tx) => {
-      tx.expiresAt = Date.now() + 3600000;
+      tx.expires_at = Date.now() + 3600000;
     },
     /** 替代另一个流程状态 */
     state: (tx) => {

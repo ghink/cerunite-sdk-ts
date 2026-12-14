@@ -92,7 +92,7 @@ test("configuration failures name the rejected option", async () => {
     const context = await failureContext(() => new Client({ ...base, ...change }));
     assert.equal(context.key, key);
     assert.equal(context.operation, "client.configure");
-    assert.equal(context.resourceID, resourceID);
+    assert.equal(context.resource_id, resourceID);
   }
 });
 
@@ -104,7 +104,7 @@ test("protocol failures name the operation that was running", async () => {
     key: "endpoint_untrusted",
     message: "endpoint untrusted",
     operation: "issuer.discover",
-    resourceID: "token_endpoint",
+    resource_id: "token_endpoint",
   });
 
   // 报告一个客户端的回调、注销和个人资料操作
@@ -119,7 +119,7 @@ test("protocol failures name the operation that was running", async () => {
   );
   assert.equal(logout.key, "callback_invalid");
   assert.equal(logout.operation, "logout.begin");
-  assert.equal(logout.resourceID, "postLogoutRedirectURI");
+  assert.equal(logout.resource_id, "postLogoutRedirectURI");
   g.setUserinfoSubject("other");
   const profile = await failureContext(() => g.client.userInfo(tokens));
   assert.equal(profile.operation, "userinfo.read");
@@ -162,7 +162,7 @@ test("native and caller input failures name their operation and argument", async
   const input = await failureContext(() => f.client.beginMiniLogin("", "platform-code"));
   assert.equal(input.key, "input_invalid");
   assert.equal(input.operation, "mini.begin");
-  assert.equal(input.resourceID, "connectionID");
+  assert.equal(input.resource_id, "connectionID");
   assert.equal(f.calls.length, 0);
 
   const poll = await failureContext(() => f.client.pollMiniLogin("a".repeat(43)));
@@ -173,7 +173,7 @@ test("native and caller input failures name their operation and argument", async
   );
   assert.equal(transport.key, "issuer_invalid");
   assert.equal(transport.operation, "native.configure");
-  assert.equal(transport.resourceID, "issuer");
+  assert.equal(transport.resource_id, "issuer");
 });
 
 test("API failures name the registered operation or the low-level request", async () => {
@@ -191,17 +191,17 @@ test("API failures name the registered operation or the low-level request", asyn
   );
   assert.equal(called.key, "api_rejected");
   assert.equal(called.operation, "api.call");
-  assert.equal(called.resourceID, "getAdminUsersByUid");
+  assert.equal(called.resource_id, "getAdminUsersByUid");
   assert.equal(called.status, 409);
   const parameter = await failureContext(() =>
     api.call("getAdminUsersByUid", { params: { uid: ".." } }),
   );
   assert.equal(parameter.key, "api_input");
-  assert.equal(parameter.resourceID, "getAdminUsersByUid");
+  assert.equal(parameter.resource_id, "getAdminUsersByUid");
 
   const requested = await failureContext(() => api.request("/account/profile"));
   assert.equal(requested.operation, "api.request");
-  assert.equal(requested.resourceID, undefined);
+  assert.equal(requested.resource_id, undefined);
   const downloaded = await failureContext(() => api.download("/admin/audit/export"));
   assert.equal(downloaded.operation, "api.download");
   const origin = await failureContext(() => new CeruniteAPI({ baseURL: "http://id.example.test" }));

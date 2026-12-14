@@ -59,7 +59,7 @@ export class Browser {
     this.fixture = fixture;
     this.received = received;
     this.cookies = new Map();
-    this.csrf = { account: seeded.accountCSRF, admin: seeded.adminCSRF };
+    this.csrf = { account: seeded.account_csrf, admin: seeded.admin_csrf };
 
     for (const pair of (seeded.cookies ?? "").split("; ").filter(Boolean)) {
       const [name, value] = pair.split("=");

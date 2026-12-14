@@ -111,7 +111,10 @@ export class BrowserTransactions implements TransactionStore {
           throw new SdkError(ErrTransactionLimit, {
             operation: "transaction.put",
           });
-        this.storage.setItem(this.prefix + key, JSON.stringify(entry));
+        this.storage.setItem(
+          this.prefix + key,
+          JSON.stringify({ value: entry.value, expires_at: entry.expiresAt }),
+        );
       });
     } catch (cause) {
       if (errorAs(cause, SdkError)) throw cause;

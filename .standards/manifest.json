@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "sourceDigest": "e314590f768738953494b60af803e814177838008dba17969a63aca28623b08b",
+  "sourceDigest": "457a59c06d8d06dade8eefba8c0dab5b4ed05e23aabfa4e9f49a0b8c4ebf7aef",
   "project": "cerunite-sdk-ts",
   "go": false,
   "script": true,
@@ -24,7 +24,7 @@
     "api-review/surfaces.mjs": "d8fc21b804bc67a83d46a8a2d36a0c56baf0a9f61dbead94e5e18fb2d86a9034",
     "package.json": "abe2413ddc7131d3cbac28b79c2074b9b9afa90de8ed45dd3c0b3e8001b521fd",
     "package-lock.json": "c883f8445914cc9fcb2e8b726bfefaaae6a911d23d2a4ba90e4c7888d0fdbc83",
-    "cspell.json": "3c4599e1f202d93d1842bb0d7d5658b1ce043aa61eb92ee167909023ea21cd41",
+    "cspell.json": "6d49d4f612c1904a7c02bb24c5e92f9159fbfbe4a673c6d17fdd083cad59c6f4",
     ".gitignore": "4d56952b0fb13bf8f9b6c13a6d4c34a075bac3af447636a1df4335d7576e2f97"
   }
 }

@@ -34,12 +34,13 @@ export function storedTransaction(raw: string | null, now: number): TransactionE
       !entry ||
       typeof entry !== "object" ||
       !("value" in entry) ||
-      typeof entry.value !== "string" ||
-      !("expiresAt" in entry) ||
-      typeof entry.expiresAt !== "number"
+      typeof entry.value !== "string"
     )
       return undefined;
-    return transactionEntry(entry.value, entry.expiresAt, now);
+    const expiresAt =
+      "expires_at" in entry ? entry.expires_at : "expiresAt" in entry ? entry.expiresAt : undefined;
+    if (typeof expiresAt !== "number") return undefined;
+    return transactionEntry(entry.value, expiresAt, now);
   } catch {
     return undefined;
   }

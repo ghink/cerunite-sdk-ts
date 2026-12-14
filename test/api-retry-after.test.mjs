@@ -25,7 +25,7 @@ test("API errors preserve the server retry delay through context and serialisati
     assert.equal(failure.status, 429);
     assert.equal(failure.retryAfter, 125);
     assert.equal(failure.withContext({ operation: "retry.read" }).retryAfter, 125);
-    assert.equal(failure.withResourceID("account").toJSON().retryAfter, 125);
+    assert.equal(failure.withResourceID("account").toJSON().retry_after, 125);
     return true;
   });
 });

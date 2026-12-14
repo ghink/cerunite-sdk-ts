@@ -2944,7 +2944,7 @@
     },
     "PasskeyChallenge": {
       "object": {
-        "publicKey": {
+        "public_key": {
           "shape": {
             "model": "PasskeyJSON"
           }

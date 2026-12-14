@@ -78,7 +78,7 @@ export class RequestError extends SdkError {
       ...super.toJSON(),
       status: this.status,
       code: this.code,
-      retryAfter: this.retryAfter,
+      retry_after: this.retryAfter,
     };
   }
 }

@@ -31,6 +31,34 @@ export type Transaction = {
   appState?: string;
 };
 
+/** 只转换事务本身的字段，保留应用传入的状态 */
+function encodeTransaction(tx: Transaction): string {
+  const { clientID, redirectURI, expiresAt, authenticatedAfter, appState, ...fields } = tx;
+  return JSON.stringify({
+    ...fields,
+    client_id: clientID,
+    redirect_uri: redirectURI,
+    expires_at: expiresAt,
+    authenticated_after: authenticatedAfter,
+    app_state: appState,
+  });
+}
+
+/** 将存储字段还原为 SDK 属性，兼容升级前发起的登录 */
+function decodeTransaction(value: object): Transaction {
+  if (!("client_id" in value)) return value as Transaction;
+  const { client_id, redirect_uri, expires_at, authenticated_after, app_state, ...fields } =
+    value as Record<string, unknown>;
+  return {
+    ...fields,
+    clientID: client_id,
+    redirectURI: redirect_uri,
+    expiresAt: expires_at,
+    authenticatedAfter: authenticated_after,
+    appState: app_state,
+  } as Transaction;
+}
+
 /** 验证存储中的事务的不透明值和可选的登录字段 */
 function wellFormed(tx: Transaction): boolean {
   const opaque = /^[A-Za-z0-9_-]{43}$/;
@@ -84,7 +112,7 @@ export class TransactionManager {
   async save(tx: Transaction): Promise<void> {
     const key = tx.purpose + ":" + tx.state;
     await this.access("transaction.put", () =>
-      this.store.put(key, JSON.stringify(tx), tx.expiresAt),
+      this.store.put(key, encodeTransaction(tx), tx.expiresAt),
     );
   }
   /** 通过 SDK 的边界错误读取存储的事务数据 */
@@ -123,7 +151,7 @@ export class TransactionManager {
       throw new SdkError(ErrTransactionInvalid, { operation });
 
     // 从存储恢复的数据必须仍属于当前客户端和操作，并满足时限与字段要求
-    const tx = value as Transaction;
+    const tx = decodeTransaction(value);
     if (!this.bound(tx, purpose) || !this.live(tx, allowExpired) || !wellFormed(tx))
       throw new SdkError(ErrTransactionInvalid, { operation });
     return tx;

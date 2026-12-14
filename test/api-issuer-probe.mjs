@@ -4,7 +4,7 @@ import { CeruniteAPI, ApiError, ErrApiRejected } from "../dist/api.js";
 let raw = "";
 for await (const chunk of process.stdin) raw += chunk;
 const fixture = JSON.parse(raw);
-const csrf = { account: fixture.accountCSRF, admin: fixture.adminCSRF };
+const csrf = { account: fixture.account_csrf, admin: fixture.admin_csrf };
 
 /** 为隔离的 HTTP 测试数据创建浏览器传输层 */
 function client(audience) {
@@ -117,12 +117,12 @@ await assert.rejects(
 );
 const exportData = await admin.call("getAdminAuditExport");
 assert.ok((await exportData.text()).includes("event"));
-csrf.admin = fixture.accountCSRF;
+csrf.admin = fixture.account_csrf;
 await assert.rejects(
   admin.call("deleteAdminClientsById", { params: { id: created.client_id } }),
   (error) => error instanceof ApiError && error.is(ErrApiRejected) && error.status === 403,
 );
-csrf.admin = fixture.adminCSRF;
+csrf.admin = fixture.admin_csrf;
 assert.equal(
   (
     await admin.call("deleteAdminClientsById", {

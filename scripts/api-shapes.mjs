@@ -14,6 +14,20 @@ const program = ts.createProgram([modelPath, contractPath], {
 const checker = program.getTypeChecker();
 const models = {};
 const open = new Set();
+const operationMaps = new Set(["ApiResponses", "ApiBodies", "ApiQueries"]);
+
+/** 检查固定的 JSON 字段名，跳过用 SDK 操作名索引的接口目录 */
+function checkJSONFields(node) {
+  if (ts.isPropertySignature(node) && !operationMaps.has(node.parent.name?.text)) {
+    const field = node.name.text;
+    if (!/^[a-z][a-z0-9]*(?:_[a-z0-9]+)*$/.test(field)) {
+      const source = node.getSourceFile();
+      const { line } = source.getLineAndCharacterOfPosition(node.getStart());
+      finish(`${source.fileName}:${line + 1} JSON field "${field}" must use snake_case`);
+    }
+  }
+  ts.forEachChild(node, checkJSONFields);
+}
 
 /** 检查某个类型是否携带了给定的检查标志之一 */
 function flagged(type, flags) {
@@ -162,6 +176,10 @@ function credentialSource(responses) {
     " as const;\n"
   );
 }
+
+checkJSONFields(program.getSourceFile(modelPath));
+checkJSONFields(program.getSourceFile(contractPath));
+if (process.exitCode) process.exit(process.exitCode);
 
 const responses = responseShapes();
 const sorted = Object.fromEntries(

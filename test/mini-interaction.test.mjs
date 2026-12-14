@@ -134,7 +134,7 @@ for (const { entry, sdk } of builds) {
     const key = "mini:" + start.transactionID;
     const stored = JSON.parse(await f.store.read(key));
     delete stored.handle;
-    await f.store.put(key, JSON.stringify(stored), stored.expiresAt);
+    await f.store.put(key, JSON.stringify(stored), stored.expires_at);
     for (const run of operations.slice(0, 3))
       await assert.rejects(run(f.client, start.transactionID), (error) =>
         error.is(sdk.ErrTransactionInvalid),

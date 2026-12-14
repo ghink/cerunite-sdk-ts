@@ -53,10 +53,10 @@ for (const { entry, sdk } of builds) {
       key: "rate_limited",
       message: "rate limited",
       operation: "token.refresh",
-      resourceID: "session-1",
+      resource_id: "session-1",
       status: 429,
       code: "invalid_grant",
-      retryAfter: undefined,
+      retry_after: undefined,
     });
     for (const output of [String(wrapped), JSON.stringify(wrapped), inspect(wrapped)])
       assert.ok(!output.includes("private-detail"));
@@ -129,6 +129,12 @@ for (const { entry, sdk } of api) {
     assert.equal(wrapped.errorKey, "revision_conflict");
     assert.equal(wrapped.retryAfter, 3);
     assert.equal(wrapped.context.resourceID, "settings");
+    const fields = JSON.parse(JSON.stringify(wrapped));
+    assert.equal(fields.resource_id, "settings");
+    assert.equal(fields.error_key, "revision_conflict");
+    assert.equal(fields.public_message, "changed elsewhere");
+    assert.equal(fields.retry_after, 3);
+    assert.ok(Object.keys(fields).every((name) => !/[A-Z]/.test(name)));
     const outer = new sdk.SdkError(sdk.ErrNetworkError, {}, wrapped);
     assert.equal(outer.as(sdk.ApiError), wrapped);
     assert.equal(esm.errorAs(outer, esm.RequestError), undefined);

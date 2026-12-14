@@ -127,6 +127,8 @@ test("browser transactions survive recreation and discard malformed namespaced e
     storage.setItem("flow." + key, value);
   storage.setItem("other.flow", "untouched");
   const restored = new BrowserTransactions(storage, "flow.", () => 1500);
+  storage.setItem("flow.legacy", '{"value":"old","expiresAt":2000}');
+  assert.equal(await restored.consume("legacy"), "old");
   assert.equal(await restored.read("pending"), "original");
   assert.equal(storage.length, 2);
   assert.equal(await restored.consume("pending"), "original");
@@ -177,7 +179,23 @@ test("browser factory applies the configured protocol clock to its default stora
     actor: "actor",
   });
   assert.equal(storage.length, 1);
-  assert.equal(JSON.parse(storage.getItem(storage.key(0))).expiresAt, 601000);
+  const key = storage.key(0);
+  const entry = JSON.parse(storage.getItem(key));
+  assert.equal(entry.expires_at, 601000);
+  const { client_id, redirect_uri, expires_at, ...rest } = JSON.parse(entry.value);
+  assert.equal(client_id, "application");
+  assert.equal(redirect_uri, "https://application.example/callback");
+  assert.equal(expires_at, entry.expires_at);
+  assert.ok(Object.keys(rest).every((name) => !/[A-Z]/.test(name)));
+
+  // 模拟升级前写入的事务，验证已有流程仍可结束
+  const value = JSON.stringify({
+    ...rest,
+    clientID: client_id,
+    redirectURI: redirect_uri,
+    expiresAt: expires_at,
+  });
+  storage.setItem(key, JSON.stringify({ value, expiresAt: expires_at }));
   await client.forgetImpersonation(request.state);
   assert.equal(storage.length, 0);
 });

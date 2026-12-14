@@ -204,7 +204,7 @@ test("an issuer rejection exposes its bounded retry delay", async () => {
       assert.ok(error instanceof RequestError && error.is(ErrRateLimited));
       assert.equal(error.retryAfter, expected);
       assert.equal(error.withContext({ operation: "retry" }).retryAfter, expected);
-      assert.equal(error.toJSON().retryAfter, expected);
+      assert.equal(error.toJSON().retry_after, expected);
       return true;
     });
   }

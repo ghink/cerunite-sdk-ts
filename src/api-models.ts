@@ -403,8 +403,8 @@ export interface Passkey {
 export type PasskeyJSON = Record<string, JSONValue>;
 /** 描述服务器返回的 WebAuthn 质询信息 */
 export interface PasskeyChallenge extends ChallengeResult {
-  /** 包含 WebAuthn 公钥质询选项 */
-  publicKey: PasskeyJSON;
+  /** 保存浏览器直接读取的 WebAuthn 选项，内部字段采用协议规定的名称 */
+  public_key: PasskeyJSON;
 }
 /** 描述一个被授权的应用 */
 export interface AccountApplication {

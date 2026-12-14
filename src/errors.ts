@@ -139,7 +139,8 @@ export class SdkError extends Error {
       name: this.name,
       key: this.fault.key,
       message: this.message,
-      ...this.context,
+      operation: this.context.operation,
+      resource_id: this.context.resourceID,
     };
   }
 }

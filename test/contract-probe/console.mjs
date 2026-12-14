@@ -32,7 +32,7 @@ export async function passkeyStage(probe, console, passkey) {
   const elevation = await probe.returns(api, "postAdminAuthPasskeyBegin");
   const proof = {
     challenge_id: elevation?.challenge_id,
-    credential: passkey.assert(elevation?.publicKey),
+    credential: passkey.assert(elevation?.public_key),
   };
   await probe.returns(api, "postAdminAuthPasskeyFinish", { body: proof });
   await adoptConsoleSession(probe, console);
@@ -41,7 +41,7 @@ export async function passkeyStage(probe, console, passkey) {
   const login = await probe.returns(visitor, "postAuthPasskeyBegin");
   const assertion = {
     challenge_id: login?.challenge_id,
-    credential: passkey.assert(login?.publicKey),
+    credential: passkey.assert(login?.public_key),
   };
   await probe.returns(visitor, "postAuthPasskeyFinish", { body: assertion });
 }
